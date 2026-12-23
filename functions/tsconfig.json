@@ -8,5 +8,5 @@
     "skipLibCheck": true,
     "types": ["@cloudflare/workers-types"]
   },
-  "include": ["./**/*.ts"]
+  "include": ["./**/*.ts", "../server/**/*.ts", "../worker/**/*.ts"]
 }

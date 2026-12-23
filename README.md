@@ -18,8 +18,8 @@
 | 前端 | React 19（React Compiler）、TypeScript、Vite |
 | 狀態與儲存 | Zustand；網頁版存 IndexedDB，iOS App 存檔案（Capacitor Filesystem） |
 | 登入與同步 | Google Identity Services、Google Drive API（appDataFolder），選用 |
-| 地點搜尋 | Cloudflare Pages Functions（`functions/api/places.ts`）代理 Google Places API，選用 |
-| 部署 | Cloudflare Pages；Service Worker（`public/sw.js`）只快取本站程式檔案 |
+| 地點搜尋 | Cloudflare Worker（`server/places.ts`）代理 Google Places API，選用 |
+| 部署 | Cloudflare（Workers 靜態網站或 Pages）；Service Worker（`public/sw.js`）只快取本站程式檔案 |
 | iOS App | Capacitor，與網頁版共用同一份程式 |
 
 字型只用裝置內建字型、圖示用內建表情符號，沒有字型授權問題。
@@ -35,7 +35,10 @@ src/
   pages/              各頁畫面
   storage/            IndexedDB／iOS 檔案儲存
   sync/google.ts      Google 登入與雲端同步
-functions/api/places.ts  地點搜尋（Cloudflare）
+server/places.ts         地點搜尋邏輯
+worker/index.ts          Workers 部署入口
+functions/api/places.ts  Pages 部署入口
+wrangler.jsonc           Workers 設定
 public/sw.js             Service Worker
 ```
 
@@ -48,18 +51,20 @@ npm test         # 執行測試
 npm run build    # 建置到 dist/
 ```
 
-## 部署到 Cloudflare Pages
+## 部署到 Cloudflare
 
-- 建置指令：`npm run build`
-- 輸出資料夾：`dist`
-- `functions/` 資料夾會自動變成 `/api/places`
+兩種方式都可以：
+
+**Workers（建議，和問候小幫手一樣）**：在 Cloudflare 的 Workers & Pages 選「匯入存放庫」，選這個 GitHub 專案，其他保持預設。`wrangler.jsonc` 已設定好會先執行 `npm run build`，再部署 `dist` 和 `worker/index.ts`（處理 `/api/places`）。之後推到 main 就會自動更新。
+
+**Pages**：建置指令 `npm run build`，輸出資料夾 `dist`；`functions/` 會自動變成 `/api/places`。
 
 ### 選用設定
 
 | 設定 | 放哪裡 | 沒設定時 |
 | --- | --- | --- |
-| `GOOGLE_PLACES_API_KEY` | Cloudflare Pages 的環境變數（加密） | 「找附近的服務」改成開 Google 地圖搜尋連結 |
-| `VITE_GOOGLE_CLIENT_ID` | Cloudflare Pages 的建置環境變數 | 不顯示 Google 登入，紀錄只存在裝置上 |
+| `GOOGLE_PLACES_API_KEY` | Cloudflare 的環境變數（加密） | 「找附近的服務」改成開 Google 地圖搜尋連結 |
+| `VITE_GOOGLE_CLIENT_ID` | Cloudflare 的建置環境變數 | 不顯示 Google 登入，紀錄只存在裝置上 |
 
 Google OAuth 用戶端 ID 要在 Google Cloud Console 的「已授權的 JavaScript 來源」加上網站網址。
 
