@@ -192,14 +192,6 @@ export const RefreshIcon = () => (
   </svg>
 )
 
-export const LocateIcon = () => (
-  <svg {...base}>
-    <circle cx="12" cy="12" r="3" />
-    <circle cx="12" cy="12" r="7.5" />
-    <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22" />
-  </svg>
-)
-
 export const CloudIcon = () => (
   <svg {...base}>
     <path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5Z" />

@@ -37,7 +37,7 @@ export default function Licenses() {
       </div>
       <p>以上授權都允許免費、商業使用。</p>
       <h2>外部服務</h2>
-      <p>Google 登入（Google Identity Services）、Google 雲端硬碟 API、Google Places API 依 Google 的服務條款使用。網站由 Cloudflare Pages 提供。</p>
+      <p>Google 登入（Google Identity Services）、Google 雲端硬碟 API 依 Google 的服務條款使用。網站由 Cloudflare Pages 提供。</p>
       <h2>資料內容</h2>
       <p>服務與申請規定整理自衛生福利部、勞動部等政府公開資料，詳見「資料來源」頁。</p>
     </>

@@ -169,9 +169,6 @@ footer.foot {
 }
 footer.foot a { color: var(--soft-text); padding: 8px 2px; text-underline-offset: 4px; }
 
-.place { padding: 16px 20px; }
-.place .row { margin-top: 10px; }
-.place b { font-size: 1.05rem; }
 
 
 /* ===== 內頁共用（與首頁同一套風格） ===== */
@@ -393,12 +390,9 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 .svc-head h2 { margin: 2px 0 0; font-size: 1.17rem; line-height: 1.35; }
 .svc-what { margin: 12px 0 4px; color: #334155; }
 .svc-card details { margin-top: 2px; }
-.svc-card .svc-go { margin: 12px 0 0; margin-top: auto; min-height: 60px; font-size: 1.05rem; }
-.svc-card details + .svc-go { margin-top: 12px; }
 .svc-info { margin: 4px 0 8px; }
 .svc-info dt { font-weight: 800; margin-top: 10px; color: #1e293b; }
 .svc-info dd { margin: 2px 0 0; color: #334155; }
-.svc-detail summary { min-height: 44px; }
 
 @media (max-width: 760px) {
   .svc-list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
