@@ -42,12 +42,14 @@ export default function MiniCheck({ steps, title }: { steps: MiniStep[]; title: 
         <>
           <p className="question">{step.q}</p>
           {step.help && <p className="help">{step.help}</p>}
-          <button className="big-btn" onClick={() => pick(step.yes)}>
-            是
-          </button>
-          <button className="big-btn outline" onClick={() => pick(step.no)}>
-            {step.unsureAsNo ? '否／不知道' : '否'}
-          </button>
+          <div className="mini-btns">
+            <button className="big-btn" onClick={() => pick(step.yes)}>
+              是
+            </button>
+            <button className="big-btn outline" onClick={() => pick(step.no)}>
+              {step.unsureAsNo ? '否／不知道' : '否'}
+            </button>
+          </div>
         </>
       )}
       {(path.length > 1 || result) && (

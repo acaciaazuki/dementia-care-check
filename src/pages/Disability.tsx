@@ -48,18 +48,32 @@ export default function Disability() {
         ]}
       />
 
-      <h2>申請步驟</h2>
-      <ol className="steps">
-        <li>到「戶籍所在地」的鄉、鎮、市、區公所申請，或上網用「身心障礙服務入口網」線上申請。</li>
-        <li>帶：身分證正反面影本、3 個月內的 1 吋照片 3 張（線上申請的話，帶 2 張到醫院）、印章或簽名。</li>
-        <li>拿著鑑定表，到政府指定的鑑定醫院，讓醫生做鑑定。</li>
-        <li>衛生局審查，社會局做需求評估。</li>
-        <li>社會局寄發身心障礙證明。從鑑定到拿到證明，大約 35 天。</li>
-      </ol>
-      <div className="cards one">
+      <section className="steps-card">
+        <h2>申請步驟</h2>
+        <ol className="timeline">
+          <li>
+            到<b>「戶籍所在地」</b>的鄉、鎮、市、區公所申請，或上網用「身心障礙服務入口網」<b>線上申請</b>。
+          </li>
+          <li>
+            帶：<b>身分證正反面影本</b>、3 個月內的 <b>1 吋照片 3 張</b>（線上申請的話，帶 2 張到醫院）、<b>印章或簽名</b>。
+          </li>
+          <li>
+            拿著鑑定表，到政府指定的<b>鑑定醫院</b>，讓醫生做鑑定。
+          </li>
+          <li>
+            <b>衛生局審查</b>，<b>社會局</b>做需求評估。
+          </li>
+          <li>
+            社會局寄發身心障礙證明。從鑑定到拿到證明，<b>大約 35 天</b>。
+          </li>
+        </ol>
+      </section>
+      <div className="cards one online-link">
         <LinkCard to={LINKS.disabilityOnline} title="身心障礙證明線上申請" hint="衛福部社家署身心障礙服務入口網" tone="lavender" Icon={DocumentIcon} />
       </div>
 
+      <div className="info-grid">
+      <section className="info-card">
       <h2>要注意的事</h2>
       <ul>
         <li>鑑定免費，但醫院的掛號費、健保部分負擔要自己付。</li>
@@ -67,12 +81,16 @@ export default function Disability() {
         <li>完全沒辦法出門（例如全癱無法下床）：可以問區公所能不能「到宅鑑定」，各縣市條件不同。</li>
         <li>證明最長 5 年有效，到期前 90 天起可以申請重新鑑定。</li>
       </ul>
+      </section>
 
+      <section className="info-card">
       <h2>有證明有什麼幫助？</h2>
       <ul>
         <li>申請長照服務，不受年齡限制。</li>
         <li>中度以上的失智，申請外籍看護可以不用做巴氏量表。</li>
       </ul>
+      </section>
+      </div>
       <SourceList ids={['disability', 'disabilityGov', 'ltcLaw', 'carer80']} />
 
       <CallButton dial="1957">不清楚可以打 1957 福利諮詢專線</CallButton>

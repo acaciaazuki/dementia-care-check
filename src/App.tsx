@@ -44,6 +44,8 @@ export default function App() {
   const key = hash.split('?')[0]
   const page = PAGES[key] ?? PAGES['#/']
   const isHome = page === PAGES['#/']
+  // 這幾頁內容多，桌面版用和首頁一樣的寬版
+  const wide = key === '#/resources' || key === '#/disability'
 
   useEffect(() => {
     document.documentElement.classList.toggle('xlarge', textSize === 'xlarge')
@@ -75,7 +77,7 @@ export default function App() {
         </div>
       </header>
       <main className="wrap">
-        {isHome ? page.el() : <div className="page">{page.el()}</div>}
+        {isHome ? page.el() : <div className={wide ? 'page wide' : 'page'}>{page.el()}</div>}
         <footer className="foot no-print">
           <a href="#/resources">資源與電話</a>
           <a href="#/sources">資料來源</a>

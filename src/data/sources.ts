@@ -103,6 +103,13 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.mohw.gov.tw/cp-2772-16968-1.html',
     date: '106-05-19',
   },
+  fee1966: {
+    id: 'fee1966',
+    title: '1966 長照服務專線使用小秘訣（手機、市話都可撥，前 5 分鐘免付費）',
+    org: '衛生福利部',
+    url: 'https://dep.mohw.gov.tw/DONAHC/cp-1089-47380-104.html',
+    date: '112-07-11 更新',
+  },
   hotlines: {
     id: 'hotlines',
     title: '諮詢服務專線',
