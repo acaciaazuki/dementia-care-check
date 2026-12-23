@@ -498,7 +498,8 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 
 .matrix-card { background: #fff; border: 1px solid #eae5dd; border-radius: 16px; padding: 22px 24px; }
 .matrix-card h2 { margin-top: 0; }
-.matrix { min-width: 520px; }
+.matrix { width: 100%; }
+.matrix thead th:not(:first-child) { white-space: nowrap; width: 4.6em; }
 .matrix th, .matrix td { padding: 10px 12px; }
 .matrix thead th { text-align: center; }
 .matrix thead th:first-child { text-align: left; }
@@ -511,5 +512,10 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 @media (max-width: 760px) {
   .res-groups, .res-group.apricot ul { grid-template-columns: minmax(0, 1fr); }
   .chip.big { min-width: 0; flex: 1 1 calc(50% - 10px); }
-  .matrix-card { padding: 18px 14px; }
+  .matrix-card { padding: 18px 12px; }
+  .matrix th, .matrix td { padding: 8px 6px; }
+  .matrix tbody th { font-size: 0.86rem; }
+  .matrix thead th { font-size: 0.8rem; }
+  .matrix thead th:not(:first-child) { width: 3.2em; }
+  .matrix td { font-size: 1rem; }
 }

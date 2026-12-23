@@ -81,7 +81,7 @@ export default function Stages() {
                         <span className="res-plain">{it.plain}</span>
                         {it.nearby && (
                           <a className="res-link" href={`#/nearby?type=${it.nearby}`}>
-                            找附近哪裡有 →
+                            {it.nearby === 'ltc-center' ? '找附近的照管中心申請 →' : '找附近哪裡有 →'}
                           </a>
                         )}
                       </li>
