@@ -2,6 +2,7 @@ import { go } from '../components/ui'
 import {
   ArrowIcon,
   CaregiverIcon,
+  CheckListIcon,
   DocumentIcon,
   FolderIcon,
   NotebookIcon,
@@ -19,6 +20,7 @@ const CARDS: { to: string; title: string; hint: string; tone: string; Icon: Icon
   { to: '#/disability', title: '身心障礙證明', hint: '去哪裡辦、要帶什麼', tone: 'lavender', Icon: DocumentIcon },
   { to: '#/resources', title: '資源與電話', hint: '1966、失智症關懷專線等', tone: 'coral', Icon: PhoneIcon },
   { to: '#/nearby', title: '找附近的服務', hint: '失智據點、共照中心、照管中心', tone: 'mint', Icon: PinIcon },
+  { to: '#/stages', title: '依失智程度看資源', hint: '極輕度到重度，各有哪些照護資源', tone: 'sky', Icon: CheckListIcon },
   { to: '#/saved', title: '我的紀錄', hint: '存下來的結果', tone: 'butter', Icon: FolderIcon },
 ]
 

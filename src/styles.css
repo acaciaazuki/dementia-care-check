@@ -477,3 +477,39 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
   .mini-btns { gap: 12px; }
   .mini-btns .big-btn { padding: 14px 12px; font-size: 1.2rem; }
 }
+
+/* ===== 依失智程度看照護資源 ===== */
+.chip.big { min-height: 64px; min-width: 110px; font-size: 1.1rem; }
+.stage-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 700; margin: 4px 0 18px; }
+.stage-intro .stage { font-size: 1rem; padding: 4px 14px; }
+.res-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.res-group { border: 1.5px solid; border-radius: 18px; padding: 6px 22px 16px; background: #fff; }
+.res-group.apricot { grid-column: 1 / -1; background: #fff5ea; border-color: #f5dcc0; }
+.res-group.coral { background: #fff0f0; border-color: #f7d1d1; }
+.res-group.sky { background: #eff5fc; border-color: #c9d8ea; }
+.res-group h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
+.res-group-sub { font-size: 0.86rem; font-weight: 700; color: #64748b; }
+.res-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.res-group.apricot ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.res-group li { background: rgba(255, 255, 255, 0.75); border-radius: 12px; padding: 12px 14px; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+.res-group li b { font-size: 1.05rem; color: #1e293b; }
+.res-plain { color: #334155; line-height: 1.6; }
+.res-link { align-self: flex-start; margin-top: 4px; font-weight: 800; font-size: 0.95rem; padding: 6px 0; text-underline-offset: 4px; }
+
+.matrix-card { background: #fff; border: 1px solid #eae5dd; border-radius: 16px; padding: 22px 24px; }
+.matrix-card h2 { margin-top: 0; }
+.matrix { min-width: 520px; }
+.matrix th, .matrix td { padding: 10px 12px; }
+.matrix thead th { text-align: center; }
+.matrix thead th:first-child { text-align: left; }
+.matrix tbody th { font-weight: 700; background: #fff; }
+.matrix td { text-align: center; font-size: 1.2rem; font-weight: 900; }
+.matrix td.yes { color: #15803d; background: #f2f9f5; }
+.matrix td.no { color: #c4c9cf; }
+.matrix .matrix-group th { background: #fdf6ee; font-weight: 900; color: #7a4d00; }
+
+@media (max-width: 760px) {
+  .res-groups, .res-group.apricot ul { grid-template-columns: minmax(0, 1fr); }
+  .chip.big { min-width: 0; flex: 1 1 calc(50% - 10px); }
+  .matrix-card { padding: 18px 14px; }
+}

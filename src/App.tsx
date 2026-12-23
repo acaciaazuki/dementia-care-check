@@ -12,6 +12,7 @@ import Saved from './pages/Saved'
 import Privacy from './pages/Privacy'
 import Licenses from './pages/Licenses'
 import Sources from './pages/Sources'
+import Stages from './pages/Stages'
 
 function useHash() {
   const [hash, setHash] = useState(() => window.location.hash || '#/')
@@ -31,6 +32,7 @@ const PAGES: Record<string, { title: string; el: () => React.ReactElement }> = {
   '#/disability': { title: '身心障礙證明', el: () => <Disability /> },
   '#/resources': { title: '資源與電話', el: () => <Resources /> },
   '#/nearby': { title: '找附近的服務', el: () => <Nearby /> },
+  '#/stages': { title: '依失智程度看照護資源', el: () => <Stages /> },
   '#/saved': { title: '我的紀錄', el: () => <Saved /> },
   '#/privacy': { title: '隱私權政策', el: () => <Privacy /> },
   '#/licenses': { title: '授權與第三方套件', el: () => <Licenses /> },
@@ -45,7 +47,7 @@ export default function App() {
   const page = PAGES[key] ?? PAGES['#/']
   const isHome = page === PAGES['#/']
   // 這幾頁內容多，桌面版用和首頁一樣的寬版
-  const wide = key === '#/resources' || key === '#/disability'
+  const wide = key === '#/resources' || key === '#/disability' || key === '#/stages'
 
   useEffect(() => {
     document.documentElement.classList.toggle('xlarge', textSize === 'xlarge')

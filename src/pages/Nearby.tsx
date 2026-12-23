@@ -3,6 +3,7 @@ import { BigLink, CallButton, LinkCard, PageHeader, SourceList } from '../compon
 import StageTags from '../components/StageTags'
 import {
   BackIcon,
+  CheckListIcon,
   BrainIcon,
   BuildingIcon,
   CaregiverIcon,
@@ -56,7 +57,10 @@ function ServiceInfo({ s }: { s: CareService }) {
 }
 
 export default function Nearby() {
-  const [type, setType] = useState<CareService | null>(null)
+  const [type, setType] = useState<CareService | null>(() => {
+    const id = new URLSearchParams(window.location.hash.split('?')[1] ?? '').get('type')
+    return CARE_SERVICES.find((s) => s.id === id) ?? null
+  })
   const [filter, setFilter] = useState<ServiceStage | 'all'>('all')
   const [area, setArea] = useState('')
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'fallback'>('idle')
@@ -120,6 +124,10 @@ export default function Nearby() {
           tone="mint"
           Icon={PinIcon}
         />
+
+        <div className="cards one">
+          <LinkCard to="#/stages" title="依失智程度看建議資源" hint="衛福部依病程整理的照護資源，失智的人和照顧者都有" tone="lavender" Icon={CheckListIcon} />
+        </div>
 
         <section className="stage-filter" aria-label="依失智程度篩選">
           <p className="stage-filter-title">只看適合這個程度的服務：</p>

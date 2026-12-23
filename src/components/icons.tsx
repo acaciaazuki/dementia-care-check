@@ -235,3 +235,10 @@ export const PeopleIcon = () => (
     <path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1M14 20v-1a4 4 0 0 1 7.5-2" />
   </svg>
 )
+
+export const CheckListIcon = () => (
+  <svg {...base}>
+    <path d="M10 6h10M10 12h10M10 18h10" />
+    <path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17" />
+  </svg>
+)

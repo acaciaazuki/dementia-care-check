@@ -168,6 +168,7 @@ function stageSection(a: Answers): Section | null {
     { type: 'p', text: '失智共同照護中心：已確診的人和家屬都可以找，有個案管理師幫你在不同階段安排醫療和照顧。' },
     { type: 'p', text: '失智社區服務據點：給疑似、極輕度、輕度失智的人，有動腦活動、一起吃飯，也有照顧者課程和支持團體。' },
     { type: 'link', label: '找附近的失智據點、共照中心', to: '#/nearby' },
+    { type: 'link', label: '依失智程度看全部照護資源', to: stage === 'unknown' ? '#/stages' : `#/stages?stage=${stage}` },
   ]
   if (stage === 'unknown') {
     return {
