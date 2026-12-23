@@ -6,7 +6,7 @@ import { LINKS } from '../data/sources'
 export default function Resources() {
   return (
     <>
-      <PageHeader title="資源與電話" lead="不知道從哪裡開始，打電話問是最快的。下面的電話都是免費或政府的專線。" tone="coral" Icon={PhoneIcon} />
+      <PageHeader title="資源與電話" lead="不知道從哪裡開始，打電話問是最快的。下面都是政府提供的專線。" tone="coral" Icon={PhoneIcon} />
       <div className="alert-banner" role="note">
         <span className="alert-icon">
           <WarningIcon />
@@ -17,7 +17,7 @@ export default function Resources() {
       <h2 className="section-title">可以打的電話</h2>
       {HOTLINES.map((h) => (
         <CallButton key={h.number} dial={h.dial} hint={`${h.what}。${h.hours}。`}>
-          {h.name} {h.number}
+          {h.name} <span className="nowrap">{h.number}</span>
         </CallButton>
       ))}
       <CallButton dial="1955" hint="外籍看護申請的問題。">

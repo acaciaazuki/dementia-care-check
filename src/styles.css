@@ -404,3 +404,5 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
   .svc-list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
   .chip { min-width: 0; flex: 1 1 calc(33% - 10px); }
 }
+
+.nowrap { white-space: nowrap; }
