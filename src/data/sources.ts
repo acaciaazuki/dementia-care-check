@@ -96,6 +96,13 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.gov.tw/News_Content_26_677435',
     date: '114-05-27',
   },
+  groupHome: {
+    id: 'groupHome',
+    title: '打造失智症長者在社區中第二個家：團體家屋',
+    org: '衛生福利部',
+    url: 'https://www.mohw.gov.tw/cp-2772-16968-1.html',
+    date: '106-05-19',
+  },
   hotlines: {
     id: 'hotlines',
     title: '諮詢服務專線',

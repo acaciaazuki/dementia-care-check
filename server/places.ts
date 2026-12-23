@@ -3,10 +3,14 @@
 
 // 只允許查這幾種，避免被拿去查別的東西
 const QUERIES: Record<string, string> = {
-  'dementia-point': '失智社區服務據點',
   'dementia-center': '失智共同照護中心',
+  'dementia-point': '失智社區服務據點',
+  'community-station': '巷弄長照站',
   'ltc-center': '長期照顧管理中心',
   'day-care': '日間照顧中心',
+  'family-care': '家庭托顧',
+  'group-home': '失智症團體家屋',
+  'residential': '住宿式長照機構',
 }
 
 // iOS App（Capacitor）的網頁來源是 capacitor://localhost，只對它開放跨站讀取

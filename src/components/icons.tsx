@@ -205,3 +205,33 @@ export const CloudIcon = () => (
     <path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5Z" />
   </svg>
 )
+
+export const SunIcon = () => (
+  <svg {...base}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+  </svg>
+)
+
+export const HouseIcon = () => (
+  <svg {...base}>
+    <path d="M3 10.5 12 3l9 7.5" />
+    <path d="M5 9v11h14V9" />
+    <path d="M10 20v-5h4v5" />
+  </svg>
+)
+
+export const BuildingIcon = () => (
+  <svg {...base}>
+    <rect x="4" y="3" width="16" height="18" rx="1.5" />
+    <path d="M9 21v-4h6v4M8 7h2M14 7h2M8 11h2M14 11h2" />
+  </svg>
+)
+
+export const PeopleIcon = () => (
+  <svg {...base}>
+    <circle cx="8" cy="8" r="3" />
+    <circle cx="17" cy="9" r="2.5" />
+    <path d="M2.5 20v-1a5.5 5.5 0 0 1 11 0v1M14 20v-1a4 4 0 0 1 7.5-2" />
+  </svg>
+)

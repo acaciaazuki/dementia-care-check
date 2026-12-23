@@ -349,3 +349,58 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
   .card { break-inside: avoid; }
   :root { font-size: 16px; }
 }
+
+/* ===== 找附近的服務：失智程度標示 ===== */
+.stage-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.stage-label { font-size: 0.86rem; font-weight: 700; color: #475569; margin-right: 2px; }
+.stage { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 99px; font-size: 0.86rem; font-weight: 800; line-height: 1.4; border: 1.5px solid; }
+.stage.off { color: #9aa3ad; border-color: #dfe3e8; background: #f8f9fa; font-weight: 600; text-decoration: line-through; text-decoration-thickness: 1px; }
+.stage.on.veryMild { background: #e6f6ee; color: #146c43; border-color: #a7dcbf; }
+.stage.on.mild { background: #e8f0fb; color: #1d4f91; border-color: #b6cbea; }
+.stage.on.moderate { background: #fff3e0; color: #9a4d00; border-color: #f2c894; }
+.stage.on.severe { background: #fdecec; color: #a12a2a; border-color: #f0b3b3; }
+.stage.on.suspected { background: #f4f1fb; color: #5b4bc4; border-color: #d4ccf2; }
+.page-head-lead .stage-tags { margin-top: 2px; }
+
+.stage-filter { background: #fff; border: 1.5px solid #ebe5da; border-radius: 18px; padding: 14px 18px 16px; margin: 0 0 20px; }
+.stage-filter-title { margin: 0 0 10px; font-weight: 800; }
+.stage-filter-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip {
+  font: inherit; font-size: 1rem; font-weight: 800; cursor: pointer;
+  display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+  min-height: 56px; min-width: 88px; padding: 6px 16px; line-height: 1.25;
+  border-radius: 14px; border: 2px solid #c9d8ea; background: #fff; color: #10417a;
+}
+.chip-sub { font-size: 0.75rem; font-weight: 600; color: #64748b; }
+.chip.active { background: #10417a; border-color: #10417a; color: #fff; }
+.chip.active .chip-sub { color: #dbe7f5; }
+
+.svc-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.svc-card { display: flex; flex-direction: column; border: 1.5px solid; border-radius: 18px; padding: 18px 20px; }
+.svc-card.apricot { background: #fff5ea; border-color: #f5dcc0; }
+.svc-card.apricot .qcard-icon { background: #fde4c8; color: #c2620f; }
+.svc-card.lavender { background: #f2f0ff; border-color: #d8d3f5; }
+.svc-card.lavender .qcard-icon { background: #e1dcfb; color: #5b4bc4; }
+.svc-card.coral { background: #fff0f0; border-color: #f7d1d1; }
+.svc-card.coral .qcard-icon { background: #fbdcdc; color: #c0392b; }
+.svc-card.mint { background: #ecfdf5; border-color: #bde8d5; }
+.svc-card.mint .qcard-icon { background: #ccf2e0; color: #0b8063; }
+.svc-card.butter { background: #fef9e7; border-color: #f5e3a8; }
+.svc-card.butter .qcard-icon { background: #fbefc3; color: #a87a06; }
+.svc-card.sky { background: #eff5fc; border-color: #c9d8ea; }
+.svc-card.sky .qcard-icon { background: #dbe7f5; color: #10417a; }
+.svc-top { display: flex; gap: 14px; align-items: flex-start; }
+.svc-head h2 { margin: 2px 0 0; font-size: 1.17rem; line-height: 1.35; }
+.svc-what { margin: 12px 0 4px; color: #334155; }
+.svc-card details { margin-top: 2px; }
+.svc-card .svc-go { margin: 12px 0 0; margin-top: auto; min-height: 60px; font-size: 1.05rem; }
+.svc-card details + .svc-go { margin-top: 12px; }
+.svc-info { margin: 4px 0 8px; }
+.svc-info dt { font-weight: 800; margin-top: 10px; color: #1e293b; }
+.svc-info dd { margin: 2px 0 0; color: #334155; }
+.svc-detail summary { min-height: 44px; }
+
+@media (max-width: 760px) {
+  .svc-list { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .chip { min-width: 0; flex: 1 1 calc(33% - 10px); }
+}

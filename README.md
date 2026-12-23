@@ -32,6 +32,7 @@
 src/
   data/sources.ts     官方資料來源與日期
   data/info.ts        給付額度、電話、依病程資源
+  data/services.ts    失智照顧服務資源與適合的失智程度（找附近的服務用）
   logic/questions.ts  問題與出題順序
   logic/evaluate.ts   依答案算出結果
   pages/              各頁畫面（首頁：pages/Home.tsx）

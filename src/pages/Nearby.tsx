@@ -1,17 +1,37 @@
 import { useState } from 'react'
-import { BigLink, CallButton, LinkCard, PageHeader, type Tone } from '../components/ui'
-import { BackIcon, BrainIcon, CaregiverIcon, LocateIcon, MapIcon, PinIcon, QuizIcon, type IconComp } from '../components/icons'
+import { BigLink, CallButton, LinkCard, PageHeader, SourceList } from '../components/ui'
+import StageTags from '../components/StageTags'
+import {
+  BackIcon,
+  BrainIcon,
+  BuildingIcon,
+  CaregiverIcon,
+  HandHeartIcon,
+  HouseIcon,
+  LocateIcon,
+  MapIcon,
+  PeopleIcon,
+  PinIcon,
+  QuizIcon,
+  SunIcon,
+  type IconComp,
+} from '../components/icons'
+import { CARE_SERVICES, STAGES, type CareService, type ServiceStage } from '../data/services'
 import { LINKS } from '../data/sources'
 
 // iOS App 沒有自己的伺服器，要指到網站的網址（建置時設定 VITE_API_BASE）
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? ''
 
-const TYPES = [
-  { id: 'dementia-point', label: '失智據點', query: '失智社區服務據點', hint: '動腦活動、共餐、照顧者課程', tone: 'mint', Icon: BrainIcon },
-  { id: 'dementia-center', label: '失智共同照護中心', query: '失智共同照護中心', hint: '協助就醫、個案管理', tone: 'lavender', Icon: CaregiverIcon },
-  { id: 'ltc-center', label: '長期照顧管理中心', query: '長期照顧管理中心', hint: '申請長照、到府評估', tone: 'sky', Icon: QuizIcon },
-  { id: 'day-care', label: '日間照顧中心', query: '日間照顧中心', hint: '白天送去照顧，晚上回家', tone: 'apricot', Icon: PinIcon },
-] as const satisfies readonly { id: string; label: string; query: string; hint: string; tone: Tone; Icon: IconComp }[]
+const ICONS: Record<CareService['icon'], IconComp> = {
+  brain: BrainIcon,
+  caregiver: CaregiverIcon,
+  quiz: QuizIcon,
+  sun: SunIcon,
+  home: HouseIcon,
+  handHeart: HandHeartIcon,
+  building: BuildingIcon,
+  people: PeopleIcon,
+}
 
 interface Place {
   name: string
@@ -22,8 +42,22 @@ interface Place {
 
 type Loc = { lat: number; lng: number } | { area: string }
 
+function ServiceInfo({ s }: { s: CareService }) {
+  return (
+    <dl className="svc-info">
+      <dt>做什麼</dt>
+      <dd>{s.what}</dd>
+      <dt>誰可以用</dt>
+      <dd>{s.who}</dd>
+      <dt>怎麼申請</dt>
+      <dd>{s.how}</dd>
+    </dl>
+  )
+}
+
 export default function Nearby() {
-  const [type, setType] = useState<(typeof TYPES)[number] | null>(null)
+  const [type, setType] = useState<CareService | null>(null)
+  const [filter, setFilter] = useState<ServiceStage | 'all'>('all')
   const [area, setArea] = useState('')
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'fallback'>('idle')
   const [places, setPlaces] = useState<Place[]>([])
@@ -67,34 +101,90 @@ export default function Nearby() {
     )
   }
 
+  function pick(s: CareService) {
+    setType(s)
+    setState('idle')
+    setPlaces([])
+    window.scrollTo(0, 0)
+  }
+
   const mapsLink = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(searchText)}`
 
   if (!type) {
+    const list = filter === 'all' ? CARE_SERVICES : CARE_SERVICES.filter((s) => s.stages.includes(filter))
     return (
       <>
-        <PageHeader title="找附近的服務" lead="想找哪一種？點一下就能找你家附近的。" tone="mint" Icon={PinIcon} />
-        <div className="cards one">
-          {TYPES.map((t) => (
-            <button key={t.id} className={`qcard ${t.tone}`} onClick={() => setType(t)}>
-              <span className="qcard-icon">
-                <t.Icon />
-              </span>
-              <span className="qcard-text">
-                <span className="qcard-title">{t.label}</span>
-                <span className="qcard-hint">{t.hint}</span>
-              </span>
+        <PageHeader
+          title="找附近的服務"
+          lead="想找哪一種？每一種都標了適合的失智程度，點一下就能找你家附近的。"
+          tone="mint"
+          Icon={PinIcon}
+        />
+
+        <section className="stage-filter" aria-label="依失智程度篩選">
+          <p className="stage-filter-title">只看適合這個程度的服務：</p>
+          <div className="stage-filter-btns">
+            <button className={`chip${filter === 'all' ? ' active' : ''}`} aria-pressed={filter === 'all'} onClick={() => setFilter('all')}>
+              全部
             </button>
-          ))}
-          <LinkCard to={LINKS.ltcMap} title="長照地理資訊地圖" hint="衛福部官方地圖" tone="butter" Icon={MapIcon} />
+            {STAGES.map((s) => (
+              <button key={s.id} className={`chip${filter === s.id ? ' active' : ''}`} aria-pressed={filter === s.id} onClick={() => setFilter(s.id)}>
+                {s.label}
+                <span className="chip-sub">{s.cdr}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <div className="svc-list">
+          {list.map((s) => {
+            const Icon = ICONS[s.icon]
+            return (
+              <article key={s.id} className={`svc-card ${s.tone}`}>
+                <div className="svc-top">
+                  <span className="qcard-icon">
+                    <Icon />
+                  </span>
+                  <div className="svc-head">
+                    <h2>{s.label}</h2>
+                    <StageTags stages={s.stages} suspected={s.suspected} />
+                  </div>
+                </div>
+                <p className="svc-what">{s.what}</p>
+                <details>
+                  <summary>誰可以用、怎麼申請</summary>
+                  <ServiceInfo s={s} />
+                </details>
+                <button className="big-btn svc-go" onClick={() => pick(s)}>
+                  <PinIcon />
+                  <span>找附近的{s.label}</span>
+                </button>
+              </article>
+            )
+          })}
+        </div>
+
+        <p className="sources">適合程度依衛福部依病程整理的參考，實際能用哪些服務，由照管專員或個管師評估。</p>
+        <SourceList ids={['dementia1966', 'dementiaPlan', 'groupHome', 'ltcApply']} />
+
+        <div className="cards one">
+          <LinkCard to={LINKS.ltcMap} title="長照地理資訊地圖" hint="衛福部官方地圖，可查住宿式機構和團體家屋" tone="butter" Icon={MapIcon} />
         </div>
         <CallButton dial="1966">打 1966 請專人幫你找</CallButton>
       </>
     )
   }
 
+  const Icon = ICONS[type.icon]
   return (
     <>
-      <PageHeader title={`找附近的${type.label}`} tone={type.tone} Icon={type.Icon} />
+      <PageHeader title={`找附近的${type.label}`} lead={<StageTags stages={type.stages} suspected={type.suspected} />} tone={type.tone} Icon={Icon} />
+      <details className="card svc-detail">
+        <summary>這是什麼服務？</summary>
+        <ServiceInfo s={type} />
+        <SourceList ids={type.sources} />
+      </details>
+
       {state !== 'done' && state !== 'fallback' && (
         <>
           <button className="big-btn" onClick={useMyLocation} disabled={state === 'loading'}>
