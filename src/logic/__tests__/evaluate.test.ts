@@ -52,5 +52,9 @@ describe('問題流程', () => {
   it('80 歲以上不問長照 6 個月', () => {
     expect(visibleQuestions({ ...base, age: 85 }).map((q) => q.id)).not.toContain('usedLtc6m')
   })
-  it('完整答案', () => expect(isComplete(base)).toBe(true))
+  it('輕度以上失智不問長照 6 個月', () => {
+    expect(visibleQuestions({ ...base, stage: 'mild' }).map((q) => q.id)).not.toContain('usedLtc6m')
+    expect(visibleQuestions({ ...base, stage: 'veryMild' }).map((q) => q.id)).toContain('usedLtc6m')
+  })
+  it('完整答案', () => expect(isComplete({ ...base, stage: 'veryMild' })).toBe(true))
 })

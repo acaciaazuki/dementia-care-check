@@ -41,7 +41,7 @@ export default function Quiz() {
   return (
     <>
       <div className="progress" aria-live="polite">
-        第 {idx + 1} 題，共 {visible.length} 題
+        第 {idx + 1} 題
       </div>
       <div className="progress-bar" aria-hidden="true">
         <div style={{ width: `${((idx + 1) / visible.length) * 100}%` }} />

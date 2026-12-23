@@ -63,12 +63,15 @@ li { margin: 6px 0; }
   border-radius: 18px; cursor: pointer; text-decoration: none; text-align: center;
   border: 3px solid var(--primary); background: var(--primary); color: #fff;
 }
-.big-btn:hover { background: var(--primary-dark); }
 .big-btn.outline { background: #fff; color: var(--primary); }
-.big-btn.outline:hover { background: var(--info-bg); }
 .big-btn .hint { display: block; font-size: 0.75rem; font-weight: 600; opacity: 0.9; }
 .big-btn.call { background: var(--ok); border-color: var(--ok); }
-.big-btn.call:hover { background: #0f5021; }
+/* 只在有滑鼠的裝置顯示滑過效果，避免手機上看起來像已經選了 */
+@media (hover: hover) {
+  .big-btn:hover { background: var(--primary-dark); }
+  .big-btn.outline:hover { background: var(--info-bg); }
+  .big-btn.call:hover { background: #0f5021; }
+}
 
 .menu .big-btn { justify-content: flex-start; text-align: left; }
 .menu .big-btn .icon { font-size: 1.6rem; width: 1.6em; text-align: center; }

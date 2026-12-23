@@ -1,5 +1,7 @@
 # 失智照護小幫手
 
+網站：https://dementia-care-check.s3311453038.workers.dev/
+
 給失智症家屬、長者和照顧者用的簡易檢測網站。一題一頁、大部分按「是／否」，答完直接看到：
 
 - 能不能申請**長照服務**（長照 3.0），每月額度、自己要付多少
@@ -55,7 +57,7 @@ npm run build    # 建置到 dist/
 
 兩種方式都可以：
 
-**Workers（建議，和問候小幫手一樣）**：在 Cloudflare 的 Workers & Pages 選「匯入存放庫」，選這個 GitHub 專案，其他保持預設。`wrangler.jsonc` 已設定好會先執行 `npm run build`，再部署 `dist` 和 `worker/index.ts`（處理 `/api/places`）。之後推到 main 就會自動更新。
+**Workers（目前使用，和問候小幫手一樣）**：在 Cloudflare 的 Workers & Pages 選「匯入存放庫」，選這個 GitHub 專案，其他保持預設。`wrangler.jsonc` 已設定好會先執行 `npm run build`，再部署 `dist` 和 `worker/index.ts`（處理 `/api/places`）。之後推到 main 就會自動更新。
 
 **Pages**：建置指令 `npm run build`，輸出資料夾 `dist`；`functions/` 會自動變成 `/api/places`。
 

@@ -147,7 +147,12 @@ export const QUESTIONS: Question[] = [
     title: '已經用政府補助的居家照顧、日間照顧或家庭托顧，連續 6 個月以上了嗎？',
     kind: 'choice',
     options: YES_NO_UNSURE,
-    when: (a) => a.hasCarer === 'no' && a.wantCarer !== 'no' && (a.age ?? 0) < 80,
+    // 80 歲以上、或已確診輕度以上失智，本來就不用巴氏量表，不必再問
+    when: (a) =>
+      a.hasCarer === 'no' &&
+      a.wantCarer !== 'no' &&
+      (a.age ?? 0) < 80 &&
+      !(a.diagnosed === 'yes' && (a.stage === 'mild' || a.stage === 'moderate' || a.stage === 'severe')),
   },
   {
     id: 'carerTired',
