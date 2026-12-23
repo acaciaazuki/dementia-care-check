@@ -1,5 +1,5 @@
 import { LinkCard, PageHeader, SourceList } from '../components/ui'
-import { ArrowIcon, CheckListIcon, BrainIcon, BriefcaseIcon, CaregiverIcon, DocumentIcon, HandHeartIcon, MapIcon, PhoneIcon, PinIcon, QuizIcon, WarningIcon } from '../components/icons'
+import { ArrowIcon, BrainIcon, BriefcaseIcon, DocumentIcon, HandHeartIcon, MapIcon, PhoneIcon, QuizIcon, WarningIcon, BackIcon } from '../components/icons'
 import { EMERGENCY_NOTE, HOTLINES, type Hotline } from '../data/info'
 import { LINKS } from '../data/sources'
 
@@ -66,13 +66,10 @@ export default function Resources() {
         <LinkCard to={LINKS.taiwanJobs} title="台灣就業通" hint="外籍看護國內求才登記" tone="apricot" Icon={BriefcaseIcon} />
       </div>
 
-      <h2 className="section-title">站內說明</h2>
-      <div className="cards">
-        <LinkCard to="#/nearby" title="找附近的服務" hint="失智據點、共照中心、照管中心" tone="mint" Icon={PinIcon} />
-        <LinkCard to="#/barthel" title="外籍看護與巴氏量表" hint="誰可以不用做巴氏量表" tone="apricot" Icon={CaregiverIcon} />
-        <LinkCard to="#/disability" title="身心障礙證明" hint="去哪裡辦、要帶什麼" tone="lavender" Icon={DocumentIcon} />
-        <LinkCard to="#/stages" title="依失智程度看資源" hint="極輕度到重度的建議照護資源" tone="sky" Icon={CheckListIcon} />
-      </div>
+      <a className="back-btn" href="#/" onClick={() => window.scrollTo(0, 0)}>
+        <BackIcon />
+        返回首頁
+      </a>
     </>
   )
 }
