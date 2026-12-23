@@ -24,7 +24,7 @@
 | 部署 | Cloudflare（Workers 靜態網站或 Pages）；Service Worker（`public/sw.js`）只快取本站程式檔案 |
 | iOS App | Capacitor，與網頁版共用同一份程式 |
 
-字型只用裝置內建字型（優先 Noto Sans TC），沒有字型授權問題。首頁圖示是自己畫的線條 SVG（`src/components/icons.tsx`），插畫由網站作者提供（`public/caregiver-*.webp`）。
+字型只用裝置內建字型（優先 Noto Sans TC），沒有字型授權問題。全站圖示都是自己畫的線條 SVG（`src/components/icons.tsx`），插畫由網站作者提供（`public/caregiver-*.webp`）。
 
 ## 檔案結構
 
@@ -35,7 +35,8 @@ src/
   logic/questions.ts  問題與出題順序
   logic/evaluate.ts   依答案算出結果
   pages/              各頁畫面（首頁：pages/Home.tsx）
-  components/icons.tsx 首頁線條圖示
+  components/icons.tsx 全站線條圖示
+  components/ui.tsx   共用元件（頁面標題、粉彩卡片、電話按鈕）
   styles.css          全站樣式（配色、字級都在開頭的 :root）
   storage/            IndexedDB／iOS 檔案儲存
   sync/google.ts      Google 登入與雲端同步

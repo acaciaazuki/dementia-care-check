@@ -80,3 +80,128 @@ export const ArrowIcon = () => (
 )
 
 export type IconComp = () => ReactElement
+
+export const QuizIcon = () => (
+  <svg {...base}>
+    <rect x="4" y="3" width="16" height="18" rx="2" />
+    <path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M14 9.5h2.5M14 15.5h2.5" />
+  </svg>
+)
+
+export const ResultIcon = () => (
+  <svg {...base}>
+    <path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z" />
+    <path d="m8.5 12 2.5 2.5 4.5-5" />
+  </svg>
+)
+
+export const MapIcon = () => (
+  <svg {...base}>
+    <path d="m9 4-6 2.5v13L9 17l6 2.5 6-2.5v-13L15 6.5Z" />
+    <path d="M9 4v13M15 6.5v13" />
+  </svg>
+)
+
+export const HandHeartIcon = () => (
+  <svg {...base}>
+    <path d="M12 11.5s-3.5-2.1-3.5-4.4A1.9 1.9 0 0 1 12 6a1.9 1.9 0 0 1 3.5 1.1c0 2.3-3.5 4.4-3.5 4.4Z" />
+    <path d="M3 15h3l4 2.5h4.5a1.5 1.5 0 0 0 0-3H11" />
+    <path d="M14.5 14.5 19 13a1.6 1.6 0 0 1 1.5 2.6L15 20H6l-3-1.5" />
+  </svg>
+)
+
+export const BrainIcon = () => (
+  <svg {...base}>
+    <path d="M9.5 4A2.5 2.5 0 0 0 7 6.5 3 3 0 0 0 4.5 10a3 3 0 0 0 .8 4.8A3 3 0 0 0 9 19.5a2 2 0 0 0 3-.5V5.5A2.5 2.5 0 0 0 9.5 4Z" />
+    <path d="M14.5 4A2.5 2.5 0 0 1 17 6.5a3 3 0 0 1 2.5 3.5 3 3 0 0 1-.8 4.8 3 3 0 0 1-3.7 4.7 2 2 0 0 1-3-.5" />
+  </svg>
+)
+
+export const BriefcaseIcon = () => (
+  <svg {...base}>
+    <rect x="3" y="7" width="18" height="13" rx="2" />
+    <path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 12.5h18" />
+  </svg>
+)
+
+export const ShieldIcon = () => (
+  <svg {...base}>
+    <path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6Z" />
+    <path d="M9.5 11V9.5a2.5 2.5 0 0 1 5 0V11M8.5 11h7v5h-7Z" />
+  </svg>
+)
+
+export const BookIcon = () => (
+  <svg {...base}>
+    <path d="M4 5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2Z" />
+    <path d="M4 20a2 2 0 0 0 2 1h13v-3M8 7h7" />
+  </svg>
+)
+
+export const ScaleIcon = () => (
+  <svg {...base}>
+    <path d="M12 3v18M7 21h10M5 7h14" />
+    <path d="m5 7-3 6a3 3 0 0 0 6 0Zm14 0-3 6a3 3 0 0 0 6 0Z" />
+  </svg>
+)
+
+export const PrinterIcon = () => (
+  <svg {...base}>
+    <path d="M7 9V3h10v6" />
+    <rect x="3" y="9" width="18" height="8" rx="2" />
+    <path d="M7 14h10v7H7Z" />
+  </svg>
+)
+
+export const SaveIcon = () => (
+  <svg {...base}>
+    <path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" />
+    <path d="M7 3v5h8V3M7 21v-7h10v7" />
+  </svg>
+)
+
+export const ExternalIcon = () => (
+  <svg {...base} width={20} height={20}>
+    <path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" />
+  </svg>
+)
+
+export const InfoIcon = () => (
+  <svg {...base}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M12 11v5M12 8h.01" />
+  </svg>
+)
+
+export const BackIcon = () => (
+  <svg {...base} width={24} height={24} strokeWidth={2.5}>
+    <path d="M19 12H5M11 6l-6 6 6 6" />
+  </svg>
+)
+
+export const EditIcon = () => (
+  <svg {...base}>
+    <path d="M4 20h4L19 9l-4-4L4 16Z" />
+    <path d="m13.5 6.5 4 4" />
+  </svg>
+)
+
+export const RefreshIcon = () => (
+  <svg {...base}>
+    <path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4" />
+  </svg>
+)
+
+export const LocateIcon = () => (
+  <svg {...base}>
+    <circle cx="12" cy="12" r="3" />
+    <circle cx="12" cy="12" r="7.5" />
+    <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22" />
+  </svg>
+)
+
+export const CloudIcon = () => (
+  <svg {...base}>
+    <path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5Z" />
+  </svg>
+)

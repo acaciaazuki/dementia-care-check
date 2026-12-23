@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { BigLink, Blocks, Disclaimer, SourceList, STATUS_LABEL, go } from '../components/ui'
+import { BigLink, Blocks, Disclaimer, PageHeader, SourceList, STATUS_LABEL, go } from '../components/ui'
+import { EditIcon, PrinterIcon, QuizIcon, RefreshIcon, ResultIcon, SaveIcon } from '../components/icons'
 import { CHECKED_DATE } from '../data/sources'
 import { evaluate } from '../logic/evaluate'
 import { isComplete } from '../logic/questions'
@@ -21,7 +22,7 @@ export default function Result() {
   if (!isComplete(answers)) {
     return (
       <>
-        <h1>還沒做完檢測</h1>
+        <PageHeader title="還沒做完檢測" tone="sky" Icon={QuizIcon} />
         <BigLink to="#/check">繼續回答問題</BigLink>
       </>
     )
@@ -31,18 +32,20 @@ export default function Result() {
 
   return (
     <>
-      <h1>檢測結果</h1>
+      <PageHeader title="檢測結果" lead="依照你的回答，整理出可以申請的服務和下一步。" tone="mint" Icon={ResultIcon} />
       <Disclaimer />
 
-      <h2>接下來可以做的事</h2>
-      <ol className="todo">
-        {todo.map((t) => (
-          <li key={t}>{t}</li>
-        ))}
-      </ol>
+      <section className="todo-box">
+        <h2>接下來可以做的事</h2>
+        <ol className="todo">
+          {todo.map((t) => (
+            <li key={t}>{t}</li>
+          ))}
+        </ol>
+      </section>
 
       {sections.map((s) => (
-        <section key={s.id} className="card">
+        <section key={s.id} className={`card result-card ${s.status}`}>
           <span className={`badge ${s.status}`}>{STATUS_LABEL[s.status]}</span>
           <h2>{s.title}</h2>
           <p className="summary">{s.summary}</p>
@@ -56,9 +59,10 @@ export default function Result() {
 
       <p className="sources">規定查證日期：{CHECKED_DATE}。</p>
 
-      <div className="no-print">
+      <div className="no-print action-grid">
         <button className="big-btn" onClick={() => window.print()}>
-          🖨️ 印出結果（可帶去照管中心或醫院）
+          <PrinterIcon />
+          <span>印出結果（可帶去照管中心或醫院）</span>
         </button>
         <button
           className="big-btn outline"
@@ -68,10 +72,12 @@ export default function Result() {
             setSaved(true)
           }}
         >
-          {saved ? '✓ 已存到「我的紀錄」' : '💾 存下這次結果'}
+          <SaveIcon />
+          <span>{saved ? '✓ 已存到「我的紀錄」' : '存下這次結果'}</span>
         </button>
         <button className="big-btn outline" onClick={() => go('#/check')}>
-          修改答案
+          <EditIcon />
+          <span>修改答案</span>
         </button>
         <button
           className="big-btn outline"
@@ -80,7 +86,8 @@ export default function Result() {
             go('#/check')
           }}
         >
-          重新檢測（幫另一位家人）
+          <RefreshIcon />
+          <span>重新檢測（幫另一位家人）</span>
         </button>
       </div>
     </>

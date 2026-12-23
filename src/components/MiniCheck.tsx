@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { BackIcon } from './icons'
 
 // 小型的是/否判斷：每一步一題，答完直接顯示結果
 export interface MiniStep {
@@ -28,7 +29,7 @@ export default function MiniCheck({ steps, title }: { steps: MiniStep[]; title: 
   }
 
   return (
-    <section className="card" aria-live="polite">
+    <section className="card mini-check" aria-live="polite">
       <h2>{title}</h2>
       {result ? (
         <>
@@ -50,8 +51,9 @@ export default function MiniCheck({ steps, title }: { steps: MiniStep[]; title: 
         </>
       )}
       {(path.length > 1 || result) && (
-        <button className="small-btn" onClick={back}>
-          ← 上一步
+        <button className="back-btn" onClick={back}>
+          <BackIcon />
+          上一步
         </button>
       )}
     </section>

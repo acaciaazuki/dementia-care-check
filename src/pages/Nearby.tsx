@@ -1,16 +1,17 @@
 import { useState } from 'react'
-import { BigLink, CallButton } from '../components/ui'
+import { BigLink, CallButton, LinkCard, PageHeader, type Tone } from '../components/ui'
+import { BackIcon, BrainIcon, CaregiverIcon, LocateIcon, MapIcon, PinIcon, QuizIcon, type IconComp } from '../components/icons'
 import { LINKS } from '../data/sources'
 
 // iOS App 沒有自己的伺服器，要指到網站的網址（建置時設定 VITE_API_BASE）
 const API_BASE = (import.meta.env.VITE_API_BASE as string | undefined) ?? ''
 
 const TYPES = [
-  { id: 'dementia-point', label: '失智據點', query: '失智社區服務據點', hint: '動腦活動、共餐、照顧者課程' },
-  { id: 'dementia-center', label: '失智共同照護中心', query: '失智共同照護中心', hint: '協助就醫、個案管理' },
-  { id: 'ltc-center', label: '長期照顧管理中心', query: '長期照顧管理中心', hint: '申請長照、到府評估' },
-  { id: 'day-care', label: '日間照顧中心', query: '日間照顧中心', hint: '白天送去照顧，晚上回家' },
-] as const
+  { id: 'dementia-point', label: '失智據點', query: '失智社區服務據點', hint: '動腦活動、共餐、照顧者課程', tone: 'mint', Icon: BrainIcon },
+  { id: 'dementia-center', label: '失智共同照護中心', query: '失智共同照護中心', hint: '協助就醫、個案管理', tone: 'lavender', Icon: CaregiverIcon },
+  { id: 'ltc-center', label: '長期照顧管理中心', query: '長期照顧管理中心', hint: '申請長照、到府評估', tone: 'sky', Icon: QuizIcon },
+  { id: 'day-care', label: '日間照顧中心', query: '日間照顧中心', hint: '白天送去照顧，晚上回家', tone: 'apricot', Icon: PinIcon },
+] as const satisfies readonly { id: string; label: string; query: string; hint: string; tone: Tone; Icon: IconComp }[]
 
 interface Place {
   name: string
@@ -71,19 +72,21 @@ export default function Nearby() {
   if (!type) {
     return (
       <>
-        <h1>找附近的服務</h1>
-        <p>想找哪一種？</p>
-        {TYPES.map((t) => (
-          <button key={t.id} className="big-btn outline" onClick={() => setType(t)}>
-            <span>
-              {t.label}
-              <span className="hint">{t.hint}</span>
-            </span>
-          </button>
-        ))}
-        <BigLink to={LINKS.ltcMap} outline hint="衛福部官方地圖">
-          長照地理資訊地圖
-        </BigLink>
+        <PageHeader title="找附近的服務" lead="想找哪一種？點一下就能找你家附近的。" tone="mint" Icon={PinIcon} />
+        <div className="cards one">
+          {TYPES.map((t) => (
+            <button key={t.id} className={`qcard ${t.tone}`} onClick={() => setType(t)}>
+              <span className="qcard-icon">
+                <t.Icon />
+              </span>
+              <span className="qcard-text">
+                <span className="qcard-title">{t.label}</span>
+                <span className="qcard-hint">{t.hint}</span>
+              </span>
+            </button>
+          ))}
+          <LinkCard to={LINKS.ltcMap} title="長照地理資訊地圖" hint="衛福部官方地圖" tone="butter" Icon={MapIcon} />
+        </div>
         <CallButton dial="1966">打 1966 請專人幫你找</CallButton>
       </>
     )
@@ -91,16 +94,16 @@ export default function Nearby() {
 
   return (
     <>
-      <h1>找附近的{type.label}</h1>
+      <PageHeader title={`找附近的${type.label}`} tone={type.tone} Icon={type.Icon} />
       {state !== 'done' && state !== 'fallback' && (
         <>
           <button className="big-btn" onClick={useMyLocation} disabled={state === 'loading'}>
-            📍 用我現在的位置找
+            <LocateIcon />
+            <span>用我現在的位置找</span>
           </button>
           <p>或輸入縣市、鄉鎮區或地址：</p>
           <input
-            className="num-input"
-            style={{ fontSize: '1.2rem' }}
+            className="num-input text-input"
             placeholder="例如：台中市北屯區"
             value={area}
             onChange={(e) => setArea(e.target.value)}
@@ -118,18 +121,18 @@ export default function Nearby() {
         <>
           {places.length === 0 && <p>附近沒有找到。可以換個地點，或打 1966 問。</p>}
           {places.map((p) => (
-            <div className="place" key={p.name + p.address}>
+            <div className="place card" key={p.name + p.address}>
               <b>{p.name}</b>
               {p.address && <div>{p.address}</div>}
               <div className="row">
                 {p.phone && (
                   <a className="small-btn" href={`tel:${p.phone.replace(/[^\d+]/g, '')}`}>
-                    📞 {p.phone}
+                    撥打 {p.phone}
                   </a>
                 )}
                 {p.mapUrl && (
                   <a className="small-btn" href={p.mapUrl} target="_blank" rel="noopener noreferrer">
-                    🗺️ 看地圖
+                    看地圖
                   </a>
                 )}
               </div>
@@ -151,12 +154,13 @@ export default function Nearby() {
           換一個地點
         </button>
       )}
-      <BigLink to={LINKS.ltcMap} outline hint="衛福部官方地圖">
-        長照地理資訊地圖
-      </BigLink>
+      <div className="cards one">
+        <LinkCard to={LINKS.ltcMap} title="長照地理資訊地圖" hint="衛福部官方地圖" tone="butter" Icon={MapIcon} />
+      </div>
       <CallButton dial="1966">打 1966 請專人幫你找</CallButton>
-      <button className="big-btn outline" onClick={() => { setType(null); setState('idle'); setPlaces([]) }}>
-        ← 換找別的服務
+      <button className="back-btn" onClick={() => { setType(null); setState('idle'); setPlaces([]) }}>
+        <BackIcon />
+        換找別的服務
       </button>
     </>
   )

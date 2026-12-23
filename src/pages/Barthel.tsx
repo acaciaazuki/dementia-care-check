@@ -1,5 +1,6 @@
 import MiniCheck from '../components/MiniCheck'
-import { BigLink, CallButton, Disclaimer, SourceList } from '../components/ui'
+import { CallButton, Disclaimer, LinkCard, PageHeader, SourceList } from '../components/ui'
+import { BriefcaseIcon, CaregiverIcon } from '../components/icons'
 import { BARTHEL_ITEMS } from '../data/info'
 import { LINKS } from '../data/sources'
 
@@ -15,8 +16,12 @@ const Ok = ({ title, children }: { title: string; children?: React.ReactNode }) 
 export default function Barthel() {
   return (
     <>
-      <h1>外籍看護與巴氏量表</h1>
-      <p>想請外籍看護（家庭看護工），以前一定要做巴氏量表。現在很多人可以不用做，先用下面幾題判斷。</p>
+      <PageHeader
+        title="外籍看護與巴氏量表"
+        lead="想請外籍看護（家庭看護工），以前一定要做巴氏量表。現在很多人可以不用做，先用下面幾題判斷。"
+        tone="apricot"
+        Icon={CaregiverIcon}
+      />
 
       <MiniCheck
         title="我需要做巴氏量表嗎？"
@@ -83,9 +88,9 @@ export default function Barthel() {
       <p>可以。114 年 9 月 1 日起，請外籍看護的家庭也能在核定額度內使用日間照顧和家庭托顧。</p>
       <SourceList ids={['ltcNews']} />
 
-      <BigLink to={LINKS.taiwanJobs} outline>
-        到台灣就業通網站
-      </BigLink>
+      <div className="cards one">
+        <LinkCard to={LINKS.taiwanJobs} title="台灣就業通" hint="外籍看護國內求才登記" tone="apricot" Icon={BriefcaseIcon} />
+      </div>
       <CallButton dial="1955">打 1955 勞動部專線</CallButton>
       <Disclaimer />
     </>

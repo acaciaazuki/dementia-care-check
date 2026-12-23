@@ -1,30 +1,75 @@
 import type { ReactNode } from 'react'
 import { SOURCES } from '../data/sources'
 import type { Block, Status } from '../logic/evaluate'
+import { ArrowIcon, ExternalIcon, InfoIcon, PhoneIcon, type IconComp } from './icons'
 
 export function go(path: string) {
   window.location.hash = path
   window.scrollTo(0, 0)
 }
 
-export function BigLink({ to, children, outline, icon, hint }: { to: string; children: ReactNode; outline?: boolean; icon?: string; hint?: string }) {
-  const external = to.startsWith('http')
+const isExternal = (to: string) => to.startsWith('http')
+const extProps = (to: string) => (isExternal(to) ? { target: '_blank', rel: 'noopener noreferrer' } : {})
+
+export type Tone = 'apricot' | 'lavender' | 'coral' | 'mint' | 'butter' | 'sky'
+
+// 頁面上方的柔和標題區（和首頁主視覺同一套風格）
+export function PageHeader({ title, lead, tone = 'sky', Icon }: { title: string; lead?: ReactNode; tone?: Tone; Icon: IconComp }) {
   return (
-    <a className={`big-btn${outline ? ' outline' : ''}`} href={to} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-      {icon && <span className="icon" aria-hidden="true">{icon}</span>}
-      <span>
-        {children}
-        {hint && <span className="hint">{hint}</span>}
+    <header className={`page-head ${tone}`}>
+      <span className="page-head-icon">
+        <Icon />
       </span>
+      <div>
+        <h1>{title}</h1>
+        {lead && <p className="page-head-lead">{lead}</p>}
+      </div>
+    </header>
+  )
+}
+
+// 粉彩入口卡片（首頁同款）
+export function LinkCard({ to, title, hint, tone, Icon }: { to: string; title: string; hint?: string; tone: Tone; Icon: IconComp }) {
+  return (
+    <a className={`qcard ${tone}`} href={to} {...extProps(to)}>
+      <span className="qcard-icon">
+        <Icon />
+      </span>
+      <span className="qcard-text">
+        <span className="qcard-title">{title}</span>
+        {hint && <span className="qcard-hint">{hint}</span>}
+      </span>
+      {isExternal(to) && (
+        <span className="qcard-ext" aria-label="（開啟官方網站）">
+          <ExternalIcon />
+        </span>
+      )}
     </a>
   )
 }
 
-export function CallButton({ dial, children }: { dial: string; children: ReactNode }) {
+export function BigLink({ to, children, outline, hint }: { to: string; children: ReactNode; outline?: boolean; hint?: string }) {
+  return (
+    <a className={`big-btn${outline ? ' outline' : ''}`} href={to} {...extProps(to)}>
+      <span>
+        {children}
+        {hint && <span className="hint">{hint}</span>}
+      </span>
+      {isExternal(to) ? <ExternalIcon /> : !outline && <ArrowIcon />}
+    </a>
+  )
+}
+
+export function CallButton({ dial, children, hint }: { dial: string; children: ReactNode; hint?: string }) {
   return (
     <a className="big-btn call" href={`tel:${dial}`}>
-      <span aria-hidden="true">📞</span>
-      <span>{children}</span>
+      <span className="call-icon">
+        <PhoneIcon />
+      </span>
+      <span>
+        {children}
+        {hint && <span className="hint">{hint}</span>}
+      </span>
     </a>
   )
 }
@@ -72,22 +117,24 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
             )
           case 'table':
             return (
-              <table key={i}>
-                <thead>
-                  <tr>
-                    <th>{b.head[0]}</th>
-                    <th>{b.head[1]}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {b.rows.map((r) => (
-                    <tr key={r[0]}>
-                      <td>{r[0]}</td>
-                      <td>{r[1]}</td>
+              <div className="table-wrap" key={i}>
+                <table>
+                  <thead>
+                    <tr>
+                      <th>{b.head[0]}</th>
+                      <th>{b.head[1]}</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
+                  </thead>
+                  <tbody>
+                    {b.rows.map((r) => (
+                      <tr key={r[0]}>
+                        <td>{r[0]}</td>
+                        <td>{r[1]}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )
           case 'call':
             return (
@@ -110,7 +157,10 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
 export function Disclaimer() {
   return (
     <div className="notice">
-      這裡的結果只是初步參考。能不能申請、可以用哪些服務，最後由長期照顧管理中心、醫院或政府單位評估決定。
+      <span className="notice-icon">
+        <InfoIcon />
+      </span>
+      <span>這裡的結果只是初步參考。能不能申請、可以用哪些服務，最後由長期照顧管理中心、醫院或政府單位評估決定。</span>
     </div>
   )
 }

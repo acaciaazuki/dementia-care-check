@@ -1,3 +1,6 @@
+import { PageHeader } from '../components/ui'
+import { ScaleIcon } from '../components/icons'
+
 const PKGS = [
   ['React、React DOM', 'MIT'],
   ['Zustand', 'MIT'],
@@ -9,11 +12,12 @@ const PKGS = [
 export default function Licenses() {
   return (
     <>
-      <h1>授權與第三方套件</h1>
+      <PageHeader title="授權與第三方套件" tone="lavender" Icon={ScaleIcon} />
       <h2>字型、圖示與插畫</h2>
       <p>本站不下載任何字型檔，文字使用你裝置內建的字型，所以沒有字型授權的問題，可以商業使用。</p>
-      <p>首頁的線條圖示是本站自己畫的；部分按鈕用裝置內建的表情符號。首頁插畫由網站作者提供。</p>
+      <p>全站的線條圖示都是本站自己畫的。首頁插畫由網站作者提供。</p>
       <h2>開放原始碼套件</h2>
+      <div className="table-wrap">
       <table>
         <thead>
           <tr>
@@ -30,6 +34,7 @@ export default function Licenses() {
           ))}
         </tbody>
       </table>
+      </div>
       <p>以上授權都允許免費、商業使用。</p>
       <h2>外部服務</h2>
       <p>Google 登入（Google Identity Services）、Google 雲端硬碟 API、Google Places API 依 Google 的服務條款使用。網站由 Cloudflare Pages 提供。</p>

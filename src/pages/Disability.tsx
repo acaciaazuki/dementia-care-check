@@ -1,12 +1,17 @@
 import MiniCheck from '../components/MiniCheck'
-import { BigLink, CallButton, Disclaimer, SourceList } from '../components/ui'
+import { BigLink, CallButton, Disclaimer, LinkCard, PageHeader, SourceList } from '../components/ui'
+import { DocumentIcon } from '../components/icons'
 import { LINKS } from '../data/sources'
 
 export default function Disability() {
   return (
     <>
-      <h1>身心障礙證明怎麼申請？</h1>
-      <p>失智症經過治療後，還是影響日常生活，就可以申請身心障礙鑑定。鑑定本身不用錢。</p>
+      <PageHeader
+        title="身心障礙證明怎麼申請？"
+        lead="失智症經過治療後，還是影響日常生活，就可以申請身心障礙鑑定。鑑定本身不用錢。"
+        tone="lavender"
+        Icon={DocumentIcon}
+      />
 
       <MiniCheck
         title="我可以申請嗎？"
@@ -51,9 +56,9 @@ export default function Disability() {
         <li>衛生局審查，社會局做需求評估。</li>
         <li>社會局寄發身心障礙證明。從鑑定到拿到證明，大約 35 天。</li>
       </ol>
-      <BigLink to={LINKS.disabilityOnline} outline>
-        身心障礙證明線上申請
-      </BigLink>
+      <div className="cards one">
+        <LinkCard to={LINKS.disabilityOnline} title="身心障礙證明線上申請" hint="衛福部社家署身心障礙服務入口網" tone="lavender" Icon={DocumentIcon} />
+      </div>
 
       <h2>要注意的事</h2>
       <ul>

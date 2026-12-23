@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { go } from '../components/ui'
+import { ArrowIcon, BackIcon } from '../components/icons'
 import { useStore } from '../store/useStore'
 import { pruneAnswers, visibleQuestions, type Answers, type Question } from '../logic/questions'
 
@@ -39,7 +40,7 @@ export default function Quiz() {
   }
 
   return (
-    <>
+    <section className="quiz-panel">
       <div className="progress" aria-live="polite">
         第 {idx + 1} 題
       </div>
@@ -47,10 +48,11 @@ export default function Quiz() {
         <div style={{ width: `${((idx + 1) / visible.length) * 100}%` }} />
       </div>
       <QuestionView key={q.id} q={q} current={answers[q.id]} onAnswer={answer} />
-      <button className="big-btn outline" onClick={back}>
-        ← 上一題
+      <button className="back-btn" onClick={back}>
+        <BackIcon />
+        上一題
       </button>
-    </>
+    </section>
   )
 }
 
@@ -86,7 +88,8 @@ function QuestionView({ q, current, onAnswer }: { q: Question; current: unknown;
         />
         {err && <p className="error" role="alert">{err}</p>}
         <button className="big-btn" onClick={submit}>
-          下一題 →
+          <span>下一題</span>
+          <ArrowIcon />
         </button>
       </>
     )
@@ -99,7 +102,7 @@ function QuestionView({ q, current, onAnswer }: { q: Question; current: unknown;
       {q.options!.map((o) => (
         <button
           key={o.value}
-          className={`big-btn${o.value === 'yes' ? '' : ' outline'}`}
+          className={`big-btn answer${o.value === 'yes' ? '' : ' outline'}${current === o.value ? ' chosen' : ''}`}
           aria-pressed={current === o.value}
           onClick={() => onAnswer(o.value)}
         >

@@ -1,11 +1,17 @@
 import { CHECKED_DATE, SOURCES } from '../data/sources'
+import { PageHeader } from '../components/ui'
+import { BookIcon } from '../components/icons'
 
 export default function Sources() {
   return (
     <>
-      <h1>資料來源</h1>
-      <p>本站的規定都整理自下面的政府官方資料，查證日期：{CHECKED_DATE}。規定可能會改，申請前請以官方公告和承辦單位說明為準。</p>
-      <ul>
+      <PageHeader
+        title="資料來源"
+        lead={`本站的規定都整理自下面的政府官方資料，查證日期：${CHECKED_DATE}。規定可能會改，申請前請以官方公告和承辦單位說明為準。`}
+        tone="apricot"
+        Icon={BookIcon}
+      />
+      <ul className="source-list">
         {Object.values(SOURCES).map((s) => (
           <li key={s.id}>
             <a href={s.url} target="_blank" rel="noopener noreferrer">

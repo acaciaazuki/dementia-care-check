@@ -1,8 +1,10 @@
+import { PageHeader } from '../components/ui'
+import { ShieldIcon } from '../components/icons'
+
 export default function Privacy() {
   return (
     <>
-      <h1>隱私權政策</h1>
-      <p>最後更新：115 年 12 月 23 日</p>
+      <PageHeader title="隱私權政策" lead="最後更新：115 年 12 月 23 日" tone="sky" Icon={ShieldIcon} />
 
       <h2>我們不收集你的資料</h2>
       <p>你在檢測裡回答的問題（年齡、是否確診、經濟狀況等），只存在你自己這台裝置上（網頁版存在瀏覽器裡，iOS App 存在 App 裡），不會傳到我們的伺服器。本站沒有會員資料庫，也沒有放廣告或追蹤程式。</p>
