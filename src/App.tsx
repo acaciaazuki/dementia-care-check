@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useStore } from './store/useStore'
+import { HomeHeartIcon } from './components/icons'
 import Home from './pages/Home'
 import Quiz from './pages/Quiz'
 import Result from './pages/Result'
@@ -40,7 +41,9 @@ export default function App() {
   const hash = useHash()
   const textSize = useStore((s) => s.textSize)
   const setTextSize = useStore((s) => s.setTextSize)
-  const page = PAGES[hash.split('?')[0]] ?? PAGES['#/']
+  const key = hash.split('?')[0]
+  const page = PAGES[key] ?? PAGES['#/']
+  const isHome = page === PAGES['#/']
 
   useEffect(() => {
     document.documentElement.classList.toggle('xlarge', textSize === 'xlarge')
@@ -55,19 +58,24 @@ export default function App() {
       <header className="top">
         <div className="bar">
           <a className="brand" href="#/">
-            🏠 失智照護小幫手
+            <span className="brand-icon">
+              <HomeHeartIcon />
+            </span>
+            失智照護小幫手
           </a>
           <button
-            className="small-btn"
+            className="size-btn"
             onClick={() => setTextSize(textSize === 'large' ? 'xlarge' : 'large')}
             aria-label={textSize === 'large' ? '把字放大' : '把字變回原本大小'}
+            aria-pressed={textSize === 'xlarge'}
           >
+            <span className="size-a" aria-hidden="true">{textSize === 'large' ? 'A+' : 'A−'}</span>
             {textSize === 'large' ? '字放大' : '字變小'}
           </button>
         </div>
       </header>
       <main className="wrap">
-        {page.el()}
+        {isHome ? page.el() : <div className="page">{page.el()}</div>}
         <footer className="foot no-print">
           <a href="#/resources">資源與電話</a>
           <a href="#/sources">資料來源</a>

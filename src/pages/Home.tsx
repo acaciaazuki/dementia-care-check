@@ -1,7 +1,26 @@
-import { BigLink, go } from '../components/ui'
+import { go } from '../components/ui'
+import {
+  ArrowIcon,
+  CaregiverIcon,
+  DocumentIcon,
+  FolderIcon,
+  NotebookIcon,
+  PhoneIcon,
+  PinIcon,
+  WarningIcon,
+  type IconComp,
+} from '../components/icons'
 import { EMERGENCY_NOTE } from '../data/info'
 import { useStore } from '../store/useStore'
 import { isComplete } from '../logic/questions'
+
+const CARDS: { to: string; title: string; hint: string; tone: string; Icon: IconComp }[] = [
+  { to: '#/barthel', title: '外籍看護與巴氏量表', hint: '巴氏量表怎麼做、誰可以不用做', tone: 'apricot', Icon: CaregiverIcon },
+  { to: '#/disability', title: '身心障礙證明', hint: '去哪裡辦、要帶什麼', tone: 'lavender', Icon: DocumentIcon },
+  { to: '#/resources', title: '資源與電話', hint: '1966、失智症關懷專線等', tone: 'coral', Icon: PhoneIcon },
+  { to: '#/nearby', title: '找附近的服務', hint: '失智據點、共照中心、照管中心', tone: 'mint', Icon: PinIcon },
+  { to: '#/saved', title: '我的紀錄', hint: '存下來的結果', tone: 'butter', Icon: FolderIcon },
+]
 
 export default function Home() {
   const answers = useStore((s) => s.answers)
@@ -10,50 +29,80 @@ export default function Home() {
   const done = isComplete(answers)
 
   return (
-    <>
-      <h1>家人失智了，可以申請哪些幫忙？</h1>
-      <p>回答幾個簡單的問題，大部分只要按「是」或「否」，就能看到可以申請的服務、要去哪裡、打哪支電話。</p>
+    <div className="home">
+      <section className="hero">
+        <div className="hero-text">
+          <h1>家人失智了，可以申請哪些幫忙？</h1>
+          <p className="hero-sub">回答幾個簡單的問題，大部分只要按「是」或「否」，就能看到可以申請的服務、要去哪裡、打哪支電話。</p>
 
-      {!started && (
-        <BigLink to="#/check" hint="大約 10 題，3 分鐘">
-          開始檢測
-        </BigLink>
-      )}
-      {started && (
-        <>
-          <BigLink to={done ? '#/result' : '#/check'}>{done ? '看上次的結果' : '繼續上次的檢測'}</BigLink>
-          <button
-            className="big-btn outline"
-            onClick={() => {
-              resetAnswers()
-              go('#/check')
-            }}
-          >
-            重新開始檢測
-          </button>
-        </>
-      )}
+          <div className="hero-actions">
+            {!started && (
+              <a className="cta" href="#/check">
+                <span>
+                  開始檢測
+                  <span className="cta-hint">大約 10 題，3 分鐘</span>
+                </span>
+                <ArrowIcon />
+              </a>
+            )}
+            {started && (
+              <>
+                <a className="cta" href={done ? '#/result' : '#/check'}>
+                  <span>{done ? '看上次的結果' : '繼續上次的檢測'}</span>
+                  <ArrowIcon />
+                </a>
+                <button
+                  className="cta secondary"
+                  onClick={() => {
+                    resetAnswers()
+                    go('#/check')
+                  }}
+                >
+                  重新開始檢測
+                </button>
+              </>
+            )}
+          </div>
+        </div>
+        <div className="hero-art">
+          <img
+            src="/caregiver-960.webp"
+            srcSet="/caregiver-520.webp 520w, /caregiver-960.webp 960w"
+            sizes="(max-width: 760px) 80vw, 360px"
+            width={960}
+            height={720}
+            alt="年輕的照顧者溫柔地握著奶奶的手，兩人相視微笑"
+            decoding="async"
+          />
+        </div>
+      </section>
 
-      <h2>想直接看申請方法</h2>
-      <div className="menu">
-        <BigLink to="#/barthel" outline icon="🧓" hint="巴氏量表怎麼做、誰可以不用做">
-          外籍看護與巴氏量表
-        </BigLink>
-        <BigLink to="#/disability" outline icon="📄" hint="去哪裡辦、要帶什麼">
-          身心障礙證明
-        </BigLink>
-        <BigLink to="#/resources" outline icon="📞" hint="1966、失智症關懷專線等">
-          資源與電話
-        </BigLink>
-        <BigLink to="#/nearby" outline icon="📍" hint="失智據點、共照中心、照管中心">
-          找附近的服務
-        </BigLink>
-        <BigLink to="#/saved" outline icon="🗂️" hint="存下來的結果">
-          我的紀錄
-        </BigLink>
+      <h2 className="section-title">
+        <span className="section-icon">
+          <NotebookIcon />
+        </span>
+        想直接看申請方法
+      </h2>
+      <div className="cards">
+        {CARDS.map(({ to, title, hint, tone, Icon }) => (
+          <a key={to} className={`qcard ${tone}`} href={to}>
+            <span className="qcard-icon">
+              <Icon />
+            </span>
+            <span className="qcard-text">
+              <span className="qcard-title">{title}</span>
+              <span className="qcard-hint">{hint}</span>
+            </span>
+          </a>
+        ))}
       </div>
 
-      <div className="emergency">{EMERGENCY_NOTE}</div>
-    </>
+      <div className="alert-banner" role="note">
+        <span className="alert-icon">
+          <WarningIcon />
+        </span>
+        <span>{EMERGENCY_NOTE}</span>
+      </div>
+    </div>
   )
 }
