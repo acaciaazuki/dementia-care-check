@@ -1,0 +1,88 @@
+import { useEffect, useState } from 'react'
+import { BigLink, Blocks, Disclaimer, SourceList, STATUS_LABEL, go } from '../components/ui'
+import { CHECKED_DATE } from '../data/sources'
+import { evaluate } from '../logic/evaluate'
+import { isComplete } from '../logic/questions'
+import { useStore } from '../store/useStore'
+
+export default function Result() {
+  const answers = useStore((s) => s.answers)
+  const saveResult = useStore((s) => s.saveResult)
+  const resetAnswers = useStore((s) => s.resetAnswers)
+  const [saved, setSaved] = useState(false)
+
+  useEffect(() => {
+    // 列印時把收合的內容全部打開
+    const open = () => document.querySelectorAll('details').forEach((d) => d.setAttribute('open', ''))
+    window.addEventListener('beforeprint', open)
+    return () => window.removeEventListener('beforeprint', open)
+  }, [])
+
+  if (!isComplete(answers)) {
+    return (
+      <>
+        <h1>還沒做完檢測</h1>
+        <BigLink to="#/check">繼續回答問題</BigLink>
+      </>
+    )
+  }
+
+  const { sections, todo } = evaluate(answers)
+
+  return (
+    <>
+      <h1>檢測結果</h1>
+      <Disclaimer />
+
+      <h2>接下來可以做的事</h2>
+      <ol className="todo">
+        {todo.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ol>
+
+      {sections.map((s) => (
+        <section key={s.id} className="card">
+          <span className={`badge ${s.status}`}>{STATUS_LABEL[s.status]}</span>
+          <h2>{s.title}</h2>
+          <p className="summary">{s.summary}</p>
+          <details>
+            <summary>看詳細說明</summary>
+            <Blocks blocks={s.blocks} />
+            <SourceList ids={s.sources} />
+          </details>
+        </section>
+      ))}
+
+      <p className="sources">規定查證日期：{CHECKED_DATE}。</p>
+
+      <div className="no-print">
+        <button className="big-btn" onClick={() => window.print()}>
+          🖨️ 印出結果（可帶去照管中心或醫院）
+        </button>
+        <button
+          className="big-btn outline"
+          disabled={saved}
+          onClick={() => {
+            saveResult(`${new Date().toLocaleDateString('zh-TW')} 的檢測`)
+            setSaved(true)
+          }}
+        >
+          {saved ? '✓ 已存到「我的紀錄」' : '💾 存下這次結果'}
+        </button>
+        <button className="big-btn outline" onClick={() => go('#/check')}>
+          修改答案
+        </button>
+        <button
+          className="big-btn outline"
+          onClick={() => {
+            resetAnswers()
+            go('#/check')
+          }}
+        >
+          重新檢測（幫另一位家人）
+        </button>
+      </div>
+    </>
+  )
+}

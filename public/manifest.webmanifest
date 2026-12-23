@@ -1,0 +1,15 @@
+{
+  "name": "失智照護小幫手",
+  "short_name": "失智照護",
+  "description": "用是/否問答，查失智症照護資源、長照服務、巴氏量表與身心障礙證明怎麼申請。",
+  "lang": "zh-Hant-TW",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffdf8",
+  "theme_color": "#0a4a85",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
