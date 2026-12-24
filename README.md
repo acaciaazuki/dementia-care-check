@@ -12,7 +12,8 @@
 - **依失智程度找服務**：把 1966「失智者及照顧者於不同病程建議使用照護資源」表做成可選程度查看
 - **找附近的服務**：8 種失智照顧資源，標示適合的失智程度；查地點連到衛福部長照地理資訊地圖
 - **申請前要知道的事**：自己每月要付多少（實際金額）、照管專員到家評估、還沒確診去哪裡看、失智症十大警訊、防走失（愛心手鍊、指紋建檔）、輔助宣告與監護宣告、名詞小字典
-- **唸給我聽**：用瀏覽器內建語音唸出目前頁面（`src/components/ReadAloud.tsx`），不連網、不送出資料
+- **瀏覽人次**：網站最下面顯示累計瀏覽人次（每台裝置每天算一次），用 Cloudflare Durable Objects 只存一個總數（`worker/index.ts`）
+- **唸給我聽**：用瀏覽器內建語音唸出目前頁面（`src/components/ReadAloud.tsx`），本站不收資料（有些瀏覽器的線上語音由廠商朗讀，見隱私權政策）
 
 所有規定都整理自衛福部、勞動部等官方資料，來源和日期列在 `src/data/sources.ts` 和網站的「資料來源」頁（查證日期：115 年 12 月 23–24 日）。結果頁註明最後由照管中心、醫院或政府單位決定。
 
@@ -46,7 +47,8 @@ src/
   styles.css          全站樣式（配色、字級都在開頭的 :root）
   storage/            IndexedDB／iOS 檔案儲存
   sync/google.ts      Google 登入與雲端同步
-wrangler.jsonc           Workers 設定
+worker/index.ts          Workers 入口（/api/visits 瀏覽人次）
+wrangler.jsonc           Workers 設定（含 Durable Objects）
 public/sw.js             Service Worker
 ```
 

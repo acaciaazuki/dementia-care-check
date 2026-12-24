@@ -15,6 +15,7 @@ import Sources from './pages/Sources'
 import Stages from './pages/Stages'
 import Guide from './pages/Guide'
 import ReadAloud from './components/ReadAloud'
+import VisitCount from './components/VisitCount'
 
 function useHash() {
   const [hash, setHash] = useState(() => window.location.hash || '#/')
@@ -38,7 +39,7 @@ const PAGES: Record<string, { title: string; el: () => React.ReactElement }> = {
   '#/guide': { title: '申請前要知道的事', el: () => <Guide /> },
   '#/saved': { title: '我的紀錄', el: () => <Saved /> },
   '#/privacy': { title: '隱私權政策', el: () => <Privacy /> },
-  '#/licenses': { title: '授權與第三方套件', el: () => <Licenses /> },
+  '#/licenses': { title: '授權與免責聲明', el: () => <Licenses /> },
   '#/sources': { title: '資料來源', el: () => <Sources /> },
 }
 
@@ -91,8 +92,11 @@ export default function App() {
           <a href="#/guide?topic=words">名詞小字典</a>
           <a href="#/sources">資料來源</a>
           <a href="#/privacy">隱私權政策</a>
-          <a href="#/licenses">授權</a>
+          <a href="#/licenses">授權與免責</a>
         </footer>
+        <div className="foot-meta no-print">
+          <VisitCount />
+        </div>
       </main>
     </>
   )

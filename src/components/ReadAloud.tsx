@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
 import { SpeakerIcon, StopIcon } from './icons'
 
-// 用瀏覽器內建的語音把目前頁面唸出來（不連網、不送出任何資料）。
+// 用瀏覽器內建的語音把目前頁面唸出來。本站不會收到任何資料；
+// 優先用裝置本機的語音，有些瀏覽器的線上語音會由該廠商朗讀（見隱私權政策）。
 // 收起來的內容（例如資料來源）不會唸。
 function pageText(): string {
   const root = document.querySelector<HTMLElement>('main .page, main .home')
@@ -32,7 +33,9 @@ function chunks(text: string): string[] {
 
 function pickVoice(): SpeechSynthesisVoice | undefined {
   const voices = window.speechSynthesis.getVoices()
-  return voices.find((v) => v.lang === 'zh-TW') ?? voices.find((v) => v.lang.startsWith('zh'))
+  const tw = voices.filter((v) => v.lang.replace('_', '-') === 'zh-TW')
+  const zh = voices.filter((v) => v.lang.startsWith('zh'))
+  return tw.find((v) => v.localService) ?? tw[0] ?? zh.find((v) => v.localService) ?? zh[0]
 }
 
 export default function ReadAloud() {

@@ -593,3 +593,9 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
   .sources-box summary { display: none; }
   .sources-box[open], .sources-box { display: block; }
 }
+
+/* 瀏覽人次 */
+.foot-meta { text-align: center; padding: 0 0 28px; }
+.visit-count { margin: 0; font-size: 0.95rem; color: var(--soft-text); }
+.visit-count b { color: var(--text); font-size: 1.05rem; }
+.visit-note { display: inline-block; font-size: 0.82rem; margin-left: 4px; }
