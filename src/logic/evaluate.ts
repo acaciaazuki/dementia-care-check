@@ -194,7 +194,7 @@ function stageSection(a: Answers): Section | null {
     id: 'stage',
     status: 'info',
     title: `${STAGE_LABEL[stage]}失智可以用的資源`,
-    summary: `衛福部有整理${STAGE_LABEL[stage]}失智適合用的照護資源，點下面的按鈕就能看，也能找附近哪裡有。`,
+    summary: `衛福部有整理${STAGE_LABEL[stage]}失智適合用的照護資源。打開「看詳細說明」，點按鈕就能看，也能找附近哪裡有。`,
     blocks: common,
     sources: ['dementia1966', 'dementiaPlan'],
   }

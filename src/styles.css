@@ -522,6 +522,7 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 .sources-box li { margin: 4px 0; overflow-wrap: anywhere; }
 .sources-box a { color: var(--muted); }
 .table-note { font-size: 0.9rem; color: var(--muted); margin: 8px 2px 0; }
+.table-wrap .table-note { margin: 0; padding: 10px 14px 12px; border-top: 1px solid #ebe5da; }
 .notice-link { display: block; margin-top: 6px; font-weight: 800; color: #7a5600; text-underline-offset: 4px; }
 
 /* 唸給我聽 */
@@ -543,6 +544,8 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
   display: flex; align-items: center; gap: 18px; padding: 18px 22px; cursor: pointer; list-style: none;
 }
 .topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::before { content: none; }
+.topic { scroll-margin-top: 96px; }
 .topic > summary::after {
   content: '展開'; margin-left: auto; flex: none; font-size: 0.86rem; font-weight: 800;
   padding: 4px 12px; border-radius: 999px; background: #fff; border: 1.5px solid currentColor; color: var(--primary);
@@ -583,7 +586,7 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 
 @media (max-width: 560px) {
   .topic > summary { padding: 16px; gap: 12px; }
-  .topic > summary::after { display: none; }
+  .topic > summary::after { padding: 3px 9px; font-size: 0.8rem; }
   .topic-body { padding: 4px 16px 14px; }
 }
 @media print {

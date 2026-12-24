@@ -43,11 +43,11 @@ export function selfPay(income: IncomeGroup): { text: string; percent: string } 
   switch (income) {
     case 'low':
     case 'midlow':
-      return { percent: '0%', text: '低收入戶、中低收入戶屬於「第一類」，照顧服務和喘息服務大多不用自己付錢。' }
+      return { percent: '0%', text: '低收入戶、中低收入戶，照顧服務和喘息服務大多不用自己付錢。' }
     case 'subsidy':
-      return { percent: '0% 或 5%', text: '有領中低收入老人生活津貼或身心障礙者生活補助，屬於「第一類」或「第二類」，照顧服務自己付 0% 或 5%，由照管中心核定。' }
+      return { percent: '0% 或 5%', text: '有領老人生活津貼或身心障礙生活補助，照顧服務自己付 5%，有些人不用付，由照管中心核定。' }
     case 'none':
-      return { percent: '16%', text: '一般家庭屬於「第三類」，照顧服務和喘息服務自己付 16%，其他 84% 由政府付。' }
+      return { percent: '16%', text: '一般家庭，照顧服務和喘息服務自己付 16%，其他 84% 由政府付。' }
     default:
       return { percent: '0%–16%', text: '自己要付多少，看家裡的經濟狀況：低收入、中低收入大多不用付，一般家庭付 16%。照管中心會幫你確認。' }
   }
