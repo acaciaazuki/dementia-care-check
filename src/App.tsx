@@ -90,7 +90,8 @@ export default function App() {
         </div>
         {isHome ? page.el() : <div className={wide ? 'page wide' : 'page'}>{page.el()}</div>}
         <footer className="foot no-print">
-          <a href="#/resources">資源與電話</a>
+          {/* 首頁有這張卡片、電話頁就是這一頁，不重複放 */}
+          {!isHome && key !== '#/resources' && <a href="#/resources">資源與電話</a>}
           <a href="#/guide?topic=words">名詞小字典</a>
           <a href="#/sources">資料來源</a>
           <a href="#/privacy">隱私權政策</a>
