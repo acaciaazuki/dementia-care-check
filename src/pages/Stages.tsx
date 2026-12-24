@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { CallButton, PageHeader, SourceList } from '../components/ui'
+import { BigLink, CallButton, PageHeader, SourceList } from '../components/ui'
 import { CheckListIcon } from '../components/icons'
 import { STAGES, type ServiceStage } from '../data/services'
 import { STAGE_TABLE } from '../data/stageTable'
@@ -31,14 +31,17 @@ export default function Stages() {
   return (
     <>
       <PageHeader
-        title="依失智程度看照護資源"
+        title="依失智程度找服務"
         lead="選擇失智的程度，就能看到衛福部建議失智的人和照顧的家人可以使用哪些資源。"
         tone="lavender"
         Icon={CheckListIcon}
       />
+      <BigLink to="#/nearby" outline hint="失智據點、共照中心、日照、團體家屋等，也標出適合的程度">
+        直接找附近的服務
+      </BigLink>
 
       <section className="stage-filter" aria-label="選擇失智程度">
-        <p className="stage-filter-title">失智程度是？（看診單上可能寫 CDR 分數）</p>
+        <p className="stage-filter-title">失智程度是？（看診單上的「CDR」就是失智程度的分數）</p>
         <div className="stage-filter-btns">
           {STAGES.map((s) => (
             <button key={s.id} className={`chip big${stage === s.id && view === 'stage' ? ' active' : ''}`} aria-pressed={stage === s.id && view === 'stage'} onClick={() => choose(s.id)}>
@@ -134,7 +137,7 @@ export default function Stages() {
       )}
 
       <div className="notice">
-        <span>衛福部註明：以上僅供參考，實際照顧需要需經專業評估個案需求。想知道能用哪些，可以打 1966 申請照管專員評估。</span>
+        <span>衛福部註明：以上僅供參考，實際照顧需要需經專業評估個案需求。想知道能用哪些，可以打 1966，請照管專員（照管中心派來的人）到家評估。</span>
       </div>
       <SourceList ids={['dementia1966']} />
       <CallButton dial="1966">打 1966 問長照服務</CallButton>

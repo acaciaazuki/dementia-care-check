@@ -2,7 +2,7 @@ import { go } from '../components/ui'
 import {
   ArrowIcon,
   CaregiverIcon,
-  CheckListIcon,
+  BookIcon,
   DocumentIcon,
   FolderIcon,
   NotebookIcon,
@@ -18,15 +18,15 @@ import { isComplete } from '../logic/questions'
 const CARDS: { to: string; title: string; hint: string; tone: string; Icon: IconComp }[] = [
   { to: '#/barthel', title: '外籍看護與巴氏量表', hint: '巴氏量表怎麼做、誰可以不用做', tone: 'apricot', Icon: CaregiverIcon },
   { to: '#/disability', title: '身心障礙證明', hint: '去哪裡辦、要帶什麼', tone: 'lavender', Icon: DocumentIcon },
+  { to: '#/stages', title: '依失智程度找服務', hint: '每個階段能用什麼、附近哪裡有', tone: 'mint', Icon: PinIcon },
+  { to: '#/guide', title: '申請前要知道的事', hint: '要付多少錢、到家評估、防走失', tone: 'butter', Icon: BookIcon },
   { to: '#/resources', title: '資源與電話', hint: '1966、失智症關懷專線等', tone: 'coral', Icon: PhoneIcon },
-  { to: '#/nearby', title: '找附近的服務', hint: '失智據點、共照中心、照管中心', tone: 'mint', Icon: PinIcon },
-  { to: '#/stages', title: '依失智程度看資源', hint: '極輕度到重度，各有哪些照護資源', tone: 'sky', Icon: CheckListIcon },
-  { to: '#/saved', title: '我的紀錄', hint: '存下來的結果', tone: 'butter', Icon: FolderIcon },
 ]
 
 export default function Home() {
   const answers = useStore((s) => s.answers)
   const resetAnswers = useStore((s) => s.resetAnswers)
+  const savedCount = useStore((s) => s.saved.length)
   const started = Object.keys(answers).length > 0
   const done = isComplete(answers)
 
@@ -85,6 +85,7 @@ export default function Home() {
         </span>
         想直接看申請方法
       </h2>
+      <p className="section-lead">還不知道要申請什麼？先按上面的「開始檢測」最快。</p>
       <div className="cards">
         {CARDS.map(({ to, title, hint, tone, Icon }) => (
           <a key={to} className={`qcard ${tone}`} href={to}>
@@ -98,6 +99,13 @@ export default function Home() {
           </a>
         ))}
       </div>
+
+      {savedCount > 0 && (
+        <a className="saved-link" href="#/saved">
+          <FolderIcon />
+          看我存下來的結果（{savedCount} 筆）
+        </a>
+      )}
 
       <div className="alert-banner" role="note">
         <span className="alert-icon">

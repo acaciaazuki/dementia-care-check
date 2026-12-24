@@ -58,3 +58,17 @@ describe('問題流程', () => {
   })
   it('完整答案', () => expect(isComplete({ ...base, stage: 'veryMild' })).toBe(true))
 })
+
+import { payExample } from '../../data/info'
+describe('payExample', () => {
+  it('一般家庭第 2 級最多付 1,603 元', () => {
+    const ex = payExample('none')
+    expect(ex.rows[0]).toEqual(['第 2 級', '10,020 元', '1,603 元'])
+  })
+  it('低收入戶大多不用付', () => {
+    expect(payExample('low').rows[0][2]).toBe('大多不用付')
+  })
+  it('不知道收入時列出 16% 和 5% 兩種', () => {
+    expect(payExample('unknown').head).toEqual(['長照等級', '一般家庭（16%）', '有領生活津貼（5%）'])
+  })
+})

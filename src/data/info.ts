@@ -53,6 +53,30 @@ export function selfPay(income: IncomeGroup): { text: string; percent: string } 
   }
 }
 
+// 自己每月最多付多少（用滿當月照顧服務額度時）。比例依 ltcAmounts 附表五：第一類（低收、中低收）0%、第二類 5%、第三類（一般戶）16%。
+export function payExample(income: IncomeGroup): { head: string[]; rows: string[][]; note: string } {
+  const pct = (amount: number, p: number) => `${fmt(Math.round((amount * p) / 100))} 元`
+  const note = '這是「當月額度全部用完」時自己最多付的錢；用得少就付得少。實際等級和金額由照管中心核定。'
+  if (income === 'low' || income === 'midlow') {
+    return {
+      head: ['長照等級', '政府每月額度', '自己要付'],
+      rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, '大多不用付']),
+      note,
+    }
+  }
+  if (income === 'none') {
+    return { head: ['長照等級', '政府每月額度', '自己最多付（16%）'], rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, pct(l.amount, 16)]), note }
+  }
+  if (income === 'subsidy') {
+    return { head: ['長照等級', '政府每月額度', '自己最多付（5%）'], rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, pct(l.amount, 5)]), note: `${note}有些人核定為 0%，不用付。` }
+  }
+  return {
+    head: ['長照等級', '一般家庭（16%）', '有領生活津貼（5%）'],
+    rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, pct(l.amount, 16), pct(l.amount, 5)]),
+    note: `表格是自己每月最多付的錢。${note}低收入戶、中低收入戶大多不用付。`,
+  }
+}
+
 export type Stage = 'veryMild' | 'mild' | 'moderate' | 'severe' | 'unknown'
 
 export const STAGE_LABEL: Record<Stage, string> = {

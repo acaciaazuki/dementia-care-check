@@ -113,18 +113,20 @@ export const QUESTIONS: Question[] = [
   },
   {
     id: 'income',
-    title: '家裡有低收入戶或中低收入戶資格嗎？',
+    title: '有沒有政府的「低收入戶」或「中低收入戶」證明？',
+    help: '這是向區公所（鄉鎮市公所）申請、政府審核通過的身分，會影響自己要付多少錢。不確定就按「不知道」，照管中心會幫你查。',
     kind: 'choice',
     options: [
       { label: '有，低收入戶', value: 'low' },
       { label: '有，中低收入戶', value: 'midlow' },
-      { label: '沒有', value: 'none' },
+      { label: '都沒有', value: 'none' },
       { label: '不知道', value: 'unknown' },
     ],
   },
   {
     id: 'subsidy',
-    title: '有領「中低收入老人生活津貼」或「身心障礙者生活補助」嗎？',
+    title: '每個月有沒有領政府的「老人生活津貼」或「身心障礙生活補助」？',
+    help: '這兩種是政府每個月匯到帳戶的錢，正式名稱是「中低收入老人生活津貼」和「身心障礙者生活補助」。領國民年金、老農津貼不算。',
     kind: 'choice',
     options: YES_NO_UNSURE,
     when: (a) => a.income === 'none' || a.income === 'unknown',

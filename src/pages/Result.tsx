@@ -29,6 +29,9 @@ export default function Result() {
   }
 
   const { sections, todo } = evaluate(answers)
+  const top = todo.slice(0, 3)
+  const more = todo.slice(3)
+  const allSources = sections.flatMap((s) => s.sources)
 
   return (
     <>
@@ -36,13 +39,29 @@ export default function Result() {
       <Disclaimer />
 
       <section className="todo-box">
-        <h2>接下來可以做的事</h2>
+        <h2>接下來最重要的 {top.length} 件事</h2>
         <ol className="todo">
-          {todo.map((t) => (
+          {top.map((t) => (
             <li key={t}>{t}</li>
           ))}
         </ol>
+        {more.length > 0 && (
+          <details className="todo-more">
+            <summary>還有 {more.length} 件可以做的事</summary>
+            <ol className="todo" start={top.length + 1}>
+              {more.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ol>
+          </details>
+        )}
+        <a className="todo-link" href="#/guide?topic=visit">
+          到家評估要準備什麼？點這裡看
+        </a>
       </section>
+
+      <h2 className="result-heading">每一項的結果</h2>
+      <p className="result-lead">點「看詳細說明」可以看怎麼申請、要付多少錢。</p>
 
       {sections.map((s) => (
         <section key={s.id} className={`card result-card ${s.status}`}>
@@ -52,11 +71,11 @@ export default function Result() {
           <details>
             <summary>看詳細說明</summary>
             <Blocks blocks={s.blocks} />
-            <SourceList ids={s.sources} />
           </details>
         </section>
       ))}
 
+      <SourceList ids={allSources} />
       <p className="sources">規定查證日期：{CHECKED_DATE}。</p>
 
       <div className="no-print action-grid">

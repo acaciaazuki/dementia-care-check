@@ -63,7 +63,6 @@ export default function Barthel() {
           },
         ]}
       />
-      <SourceList ids={['carer80', 'carerQualify', 'carerExempt']} />
 
       <h2>巴氏量表是什麼？</h2>
       <p>醫院用來評估「日常生活需要別人幫多少」的量表，總分 0 到 100 分，分數越低代表越需要幫忙。共評 10 件事：</p>
@@ -72,7 +71,7 @@ export default function Barthel() {
           <li key={x}>{x}</li>
         ))}
       </ul>
-      <p>申請長照服務不用做巴氏量表，長照是由照管專員到家裡評估。</p>
+      <p>申請長照服務不用做巴氏量表，長照是由照管專員（照管中心派來的人）到家裡評估。</p>
 
       <h2>巴氏量表怎麼申請？</h2>
       <ol className="steps">
@@ -82,16 +81,15 @@ export default function Barthel() {
         <li>醫院開出評估結果：未滿 80 歲要評為「需要全日照護」，80 歲以上評為「嚴重依賴」，85 歲以上評為「輕度依賴」，就符合資格。</li>
         <li>拿到結果後，先到「台灣就業通」網站做國內求才登記，再向勞動部申請招募許可。也可以請仲介幫忙辦。</li>
       </ol>
-      <SourceList ids={['carerQualify', 'carerExempt', 'carer80']} />
 
       <h2>請了外籍看護，還能用長照嗎？</h2>
       <p>可以。114 年 9 月 1 日起，請外籍看護的家庭也能在核定額度內使用日間照顧和家庭托顧。</p>
-      <SourceList ids={['ltcNews']} />
 
       <div className="cards one">
         <LinkCard to={LINKS.taiwanJobs} title="台灣就業通" hint="外籍看護國內求才登記" tone="apricot" Icon={BriefcaseIcon} />
       </div>
       <CallButton dial="1955">打 1955 勞動部專線</CallButton>
+      <SourceList ids={['carer80', 'carerQualify', 'carerExempt', 'ltcNews']} />
       <Disclaimer />
     </>
   )

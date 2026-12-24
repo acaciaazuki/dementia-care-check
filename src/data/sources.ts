@@ -1,4 +1,4 @@
-// 本站每一條規定都來自下列官方資料。查證日期：民國 115 年 12 月 23 日（2026-12-23）。
+// 本站每一條規定都來自下列官方資料。查證日期：民國 115 年 12 月 23–24 日。
 // 規定若有更新，請以官方公告與各縣市照管中心、醫院的說明為準。
 
 export interface Source {
@@ -9,7 +9,7 @@ export interface Source {
   date: string // 官方頁面標示的發布或更新日期
 }
 
-export const CHECKED_DATE = '115 年 12 月 23 日'
+export const CHECKED_DATE = '115 年 12 月 24 日'
 
 export const SOURCES: Record<string, Source> = {
   dementia1966: {
@@ -117,6 +117,76 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://www.mohw.gov.tw/cp-23-135-1.html',
     date: '查證於 115-12-23',
   },
+  warningSigns: {
+    id: 'warningSigns',
+    title: '響應國際失智症月（失智症十大警訊）',
+    org: '衛生福利部',
+    url: 'https://mohw.gov.tw/cp-16-76016-1.html',
+    date: '112-09-21',
+  },
+  dementiaManual: {
+    id: 'dementiaManual',
+    title: '失智共同照護中心及社區服務據點參考手冊',
+    org: '衛生福利部',
+    url: 'https://www.mohw.gov.tw/dl-77864-b1f0096b-9616-4bad-82b0-76a00c606c6f.html',
+    date: '108-06',
+  },
+  clinicTainan: {
+    id: 'clinicTainan',
+    title: '失智醫療照護（失智相關門診）',
+    org: '臺南市中西區衛生所',
+    url: 'https://tncwest.tainan.gov.tw/News_Content.aspx?n=26641&s=7717753',
+    date: '115-12-22 更新',
+  },
+  ltcQA: {
+    id: 'ltcQA',
+    title: '為民服務 Q&A 長照業務篇',
+    org: '臺南市政府衛生局',
+    url: 'https://health.tainan.gov.tw/warehouse/8EC851FE-5785-4D59-BA12-25249B203DF7/F_1764053728372e.pdf',
+    date: '114-11',
+  },
+  fingerprint: {
+    id: 'fingerprint',
+    title: '申請自願捺印指紋建檔',
+    org: '內政部警政署刑事警察局',
+    url: 'https://www.cib.npa.gov.tw/ch/app/data/view?id=1954&module=wg124&serno=277da556-d2f1-4bef-b10d-79c1aefc1f95',
+    date: '110-04-14',
+  },
+  braceletTY: {
+    id: 'braceletTY',
+    title: '預防走失愛的手鍊',
+    org: '桃園市政府社會局',
+    url: 'https://sab.tycg.gov.tw/home.jsp?id=30545&parentpath=0%2C30484%2C30489&mcustomize=onemessages_view.jsp&dataserno=201208290011&aplistdn=ou%3Ddata%2Cou%3Daged%2Cou%3Dchsocial%2Cou%3Dap_root%2Co%3Dtycg%2Cc%3Dtw&toolsflag=Y',
+    date: '115-12-23 更新',
+  },
+  braceletTC: {
+    id: 'braceletTC',
+    title: '預防走失愛心手鍊實施計畫',
+    org: '臺中市政府社會局',
+    url: 'https://www.heping.taichung.gov.tw/media/1034071/%E8%87%BA%E4%B8%AD%E5%B8%82%E6%94%BF%E5%BA%9C%E7%A4%BE%E6%9C%83%E5%B1%80%E9%A0%90%E9%98%B2%E8%B5%B0%E5%A4%B1%E6%84%9B%E5%BF%83%E6%89%8B%E9%8D%8A%E5%AF%A6%E6%96%BD%E8%A8%88%E7%95%AB.pdf',
+    date: '112-10-19 修訂',
+  },
+  guardianship: {
+    id: 'guardianship',
+    title: '監護宣告及輔助宣告',
+    org: '司法院',
+    url: 'https://www.judicial.gov.tw/tw/np-107-1.html',
+    date: '115-11-24 更新',
+  },
+  guardianshipHow: {
+    id: 'guardianshipHow',
+    title: '如何聲請監護宣告',
+    org: '司法院',
+    url: 'https://www.judicial.gov.tw/tw/dl-51078-612c42ab4a654e00a8e1118e102a8eb8.html',
+    date: '查證於 115-12-24',
+  },
+  assistanceHow: {
+    id: 'assistanceHow',
+    title: '如何聲請輔助宣告',
+    org: '司法院',
+    url: 'https://www.judicial.gov.tw/tw/dl-51079-fd7b1d179c2c48eeb9e115f78ea771cb.html',
+    date: '查證於 115-12-24',
+  },
 }
 
 export const LINKS = {
@@ -126,4 +196,6 @@ export const LINKS = {
   carerSupport: 'https://1966.gov.tw/LTC/lp-6455-207.html',
   disabilityOnline: 'https://dpws.sfaa.gov.tw/online_apply_menu.jsp',
   taiwanJobs: 'https://www.taiwanjobs.gov.tw/',
+  guardianSubsidy: 'https://www.judicial.gov.tw/tw/dl-85296-c12447c7cde54685b10ed4ed085a4f80.html',
+  guardianHospitals: 'https://www.judicial.gov.tw/tw/lp-1717-1.html',
 }

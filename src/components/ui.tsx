@@ -78,18 +78,19 @@ export function SourceList({ ids }: { ids: string[] }) {
   const uniq = [...new Set(ids)].map((id) => SOURCES[id]).filter(Boolean)
   if (!uniq.length) return null
   return (
-    <div className="sources">
-      資料來源：
-      {uniq.map((s, i) => (
-        <span key={s.id}>
-          {i > 0 && '；'}
-          <a href={s.url} target="_blank" rel="noopener noreferrer">
-            {s.org}〈{s.title}〉
-          </a>
-          （{s.date}）
-        </span>
-      ))}
-    </div>
+    <details className="sources-box">
+      <summary>資料來源（{uniq.length} 筆官方資料，點開看）</summary>
+      <ul>
+        {uniq.map((s) => (
+          <li key={s.id}>
+            <a href={s.url} target="_blank" rel="noopener noreferrer">
+              {s.org}〈{s.title}〉
+            </a>
+            （{s.date}）
+          </li>
+        ))}
+      </ul>
+    </details>
   )
 }
 
@@ -121,19 +122,22 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
                 <table>
                   <thead>
                     <tr>
-                      <th>{b.head[0]}</th>
-                      <th>{b.head[1]}</th>
+                      {b.head.map((h) => (
+                        <th key={h}>{h}</th>
+                      ))}
                     </tr>
                   </thead>
                   <tbody>
                     {b.rows.map((r) => (
                       <tr key={r[0]}>
-                        <td>{r[0]}</td>
-                        <td>{r[1]}</td>
+                        {r.map((c, j) => (
+                          <td key={j}>{c}</td>
+                        ))}
                       </tr>
                     ))}
                   </tbody>
                 </table>
+                {b.note && <p className="table-note">{b.note}</p>}
               </div>
             )
           case 'call':
@@ -160,7 +164,12 @@ export function Disclaimer() {
       <span className="notice-icon">
         <InfoIcon />
       </span>
-      <span>這裡的結果只是初步參考。能不能申請、可以用哪些服務，最後由長期照顧管理中心、醫院或政府單位評估決定。</span>
+      <span>
+        這裡的結果只是初步參考。能不能申請、可以用哪些服務，最後由長期照顧管理中心、醫院或政府單位評估決定。
+        <a className="notice-link" href="#/guide?topic=words">
+          看不懂的字，可以查名詞小字典
+        </a>
+      </span>
     </div>
   )
 }

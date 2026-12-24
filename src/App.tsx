@@ -13,6 +13,8 @@ import Privacy from './pages/Privacy'
 import Licenses from './pages/Licenses'
 import Sources from './pages/Sources'
 import Stages from './pages/Stages'
+import Guide from './pages/Guide'
+import ReadAloud from './components/ReadAloud'
 
 function useHash() {
   const [hash, setHash] = useState(() => window.location.hash || '#/')
@@ -32,7 +34,8 @@ const PAGES: Record<string, { title: string; el: () => React.ReactElement }> = {
   '#/disability': { title: '身心障礙證明', el: () => <Disability /> },
   '#/resources': { title: '資源與電話', el: () => <Resources /> },
   '#/nearby': { title: '找附近的服務', el: () => <Nearby /> },
-  '#/stages': { title: '依失智程度看照護資源', el: () => <Stages /> },
+  '#/stages': { title: '依失智程度找服務', el: () => <Stages /> },
+  '#/guide': { title: '申請前要知道的事', el: () => <Guide /> },
   '#/saved': { title: '我的紀錄', el: () => <Saved /> },
   '#/privacy': { title: '隱私權政策', el: () => <Privacy /> },
   '#/licenses': { title: '授權與第三方套件', el: () => <Licenses /> },
@@ -79,9 +82,13 @@ export default function App() {
         </div>
       </header>
       <main className="wrap">
+        <div className="page-tools no-print">
+          <ReadAloud />
+        </div>
         {isHome ? page.el() : <div className={wide ? 'page wide' : 'page'}>{page.el()}</div>}
         <footer className="foot no-print">
           <a href="#/resources">資源與電話</a>
+          <a href="#/guide?topic=words">名詞小字典</a>
           <a href="#/sources">資料來源</a>
           <a href="#/privacy">隱私權政策</a>
           <a href="#/licenses">授權</a>

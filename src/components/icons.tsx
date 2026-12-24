@@ -234,3 +234,71 @@ export const CheckListIcon = () => (
     <path d="m3.5 6 1.5 1.5L7.5 5M3.5 12l1.5 1.5L7.5 11M3.5 18l1.5 1.5L7.5 17" />
   </svg>
 )
+
+export const SpeakerIcon = () => (
+  <svg {...base}>
+    <path d="M4 10v4h4l5 4V6L8 10Z" />
+    <path d="M16.5 8.5a5 5 0 0 1 0 7" />
+    <path d="M19 6a8.5 8.5 0 0 1 0 12" />
+  </svg>
+)
+
+export const StopIcon = () => (
+  <svg {...base}>
+    <rect x="6" y="6" width="12" height="12" rx="2" />
+  </svg>
+)
+
+export const CoinIcon = () => (
+  <svg {...base}>
+    <circle cx="12" cy="12" r="8.5" />
+    <path d="M14.5 9.2c-.5-.8-1.4-1.2-2.5-1.2-1.5 0-2.6.8-2.6 2 0 2.8 5.4 1.4 5.4 4.1 0 1.2-1.2 2-2.8 2-1.2 0-2.2-.5-2.7-1.3M12 6.5V8M12 16v1.5" />
+  </svg>
+)
+
+export const DoorIcon = () => (
+  <svg {...base}>
+    <path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17" />
+    <path d="M3.5 21h17" />
+    <circle cx="14.5" cy="12.5" r=".9" fill="currentColor" />
+  </svg>
+)
+
+export const StethoscopeIcon = () => (
+  <svg {...base}>
+    <path d="M6 3.5H5a1 1 0 0 0-1 1V9a5 5 0 0 0 10 0V4.5a1 1 0 0 0-1-1h-1" />
+    <path d="M9 14v1.5a5 5 0 0 0 10 0V13" />
+    <circle cx="19" cy="11" r="2" />
+  </svg>
+)
+
+export const AlertBulbIcon = () => (
+  <svg {...base}>
+    <path d="M9 18h6M10 21h4" />
+    <path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3Z" />
+    <path d="M12 7v3.5M12 12.8v.2" />
+  </svg>
+)
+
+export const WalkIcon = () => (
+  <svg {...base}>
+    <circle cx="13" cy="4.5" r="1.8" />
+    <path d="M10 21l2.2-6.2L15 17v4M8 12.5l2.5-4.5 3.5 1.2 2 3.3M12.2 14.8l-.7-6" />
+  </svg>
+)
+
+export const GavelIcon = () => (
+  <svg {...base}>
+    <path d="M13.5 4.5l6 6M11 7l6 6M12.2 5.8l-4.4 4.4 6 6 4.4-4.4" />
+    <path d="M9.8 13.2L3.5 19.5" />
+    <path d="M12 21h9" />
+  </svg>
+)
+
+export const DictionaryIcon = () => (
+  <svg {...base}>
+    <path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5Z" />
+    <path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3" />
+    <path d="M9.5 13l2.5-6 2.5 6M10.4 11h3.2" />
+  </svg>
+)

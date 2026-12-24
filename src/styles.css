@@ -513,3 +513,80 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
   .matrix thead th:not(:first-child) { width: 3.2em; }
   .matrix td { font-size: 1rem; }
 }
+
+/* ===== 長輩角度改善（12/24）===== */
+/* 資料來源：收起來，放在頁面下方 */
+.sources-box { margin: 18px 0 8px; font-size: 0.86rem; color: var(--muted); }
+.sources-box summary { cursor: pointer; font-weight: 700; color: var(--soft-text); padding: 8px 0; list-style-position: inside; }
+.sources-box ul { margin: 6px 0 0; padding-left: 1.2em; }
+.sources-box li { margin: 4px 0; overflow-wrap: anywhere; }
+.sources-box a { color: var(--muted); }
+.table-note { font-size: 0.9rem; color: var(--muted); margin: 8px 2px 0; }
+.notice-link { display: block; margin-top: 6px; font-weight: 800; color: #7a5600; text-underline-offset: 4px; }
+
+/* 唸給我聽 */
+.page-tools { display: flex; justify-content: flex-end; margin: 12px 0 -4px; }
+.read-btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  font: inherit; font-size: 1rem; font-weight: 800;
+  padding: 8px 16px; min-height: 48px; border-radius: 999px;
+  border: 2px solid #bde8d5; background: #ecfdf5; color: #0b6b53; cursor: pointer;
+}
+.read-btn svg { width: 1.3rem; height: 1.3rem; }
+.read-btn.on { background: #0b6b53; border-color: #0b6b53; color: #fff; }
+@media (hover: hover) { .read-btn:hover { border-color: #0b8063; } }
+
+/* 申請前要知道的事 */
+.topics { display: flex; flex-direction: column; gap: 16px; margin: 18px 0; }
+.topic { border-radius: 16px; border: 1.5px solid; overflow: hidden; }
+.topic > summary {
+  display: flex; align-items: center; gap: 18px; padding: 18px 22px; cursor: pointer; list-style: none;
+}
+.topic > summary::-webkit-details-marker { display: none; }
+.topic > summary::after {
+  content: '展開'; margin-left: auto; flex: none; font-size: 0.86rem; font-weight: 800;
+  padding: 4px 12px; border-radius: 999px; background: #fff; border: 1.5px solid currentColor; color: var(--primary);
+}
+.topic[open] > summary::after { content: '收起'; }
+.topic-body { background: #fff; padding: 6px 22px 16px; border-top: 1.5px solid; border-color: inherit; }
+.topic-body p, .topic-body li { line-height: 1.7; }
+.topic.apricot { background: #fff5ea; border-color: #f5dcc0; }
+.topic.apricot .qcard-icon { background: #fde4c8; color: #c2620f; }
+.topic.lavender { background: #f2f0ff; border-color: #d8d3f5; }
+.topic.lavender .qcard-icon { background: #e1dcfb; color: #5b4bc4; }
+.topic.coral { background: #fff0f0; border-color: #f7d1d1; }
+.topic.coral .qcard-icon { background: #fbdcdc; color: #c0392b; }
+.topic.mint { background: #ecfdf5; border-color: #bde8d5; }
+.topic.mint .qcard-icon { background: #ccf2e0; color: #0b8063; }
+.topic.butter { background: #fef9e7; border-color: #f5e3a8; }
+.topic.butter .qcard-icon { background: #fbefc3; color: #a87a06; }
+.topic.sky { background: #eff5fc; border-color: #c9d8ea; }
+.topic.sky .qcard-icon { background: #dbe7f5; color: #10417a; }
+.signs li { margin: 6px 0; font-weight: 700; }
+.urgent { background: #fef2f2; border: 1.5px solid #fca5a5; color: #991b1b; font-weight: 800; padding: 10px 14px; border-radius: 12px; }
+.glossary dt { font-weight: 800; margin-top: 14px; }
+.glossary dd { margin: 4px 0 0; color: #334155; line-height: 1.7; }
+
+/* 首頁 */
+.section-lead { color: var(--muted); margin: -6px 0 16px; }
+.saved-link {
+  display: inline-flex; align-items: center; gap: 10px; margin-top: 18px;
+  font-weight: 800; color: #7a5600; text-underline-offset: 4px;
+}
+.saved-link svg { width: 1.4rem; height: 1.4rem; }
+
+/* 結果頁 */
+.todo-more summary { cursor: pointer; font-weight: 800; color: var(--primary); padding: 6px 0; }
+.todo-link { display: inline-block; margin: 6px 0 10px; font-weight: 800; text-underline-offset: 4px; }
+.result-heading { margin-top: 28px; }
+.result-lead { color: var(--muted); margin-top: -4px; }
+
+@media (max-width: 560px) {
+  .topic > summary { padding: 16px; gap: 12px; }
+  .topic > summary::after { display: none; }
+  .topic-body { padding: 4px 16px 14px; }
+}
+@media print {
+  .sources-box summary { display: none; }
+  .sources-box[open], .sources-box { display: block; }
+}

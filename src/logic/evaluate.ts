@@ -1,4 +1,4 @@
-import { LTC_MONTHLY, RESPITE, STAGE_LABEL, STAGE_RESOURCES, TRANSPORT, fmt, selfPay, type IncomeGroup } from '../data/info'
+import { LTC_MONTHLY, RESPITE, STAGE_LABEL, TRANSPORT, fmt, payExample, selfPay, type IncomeGroup } from '../data/info'
 import type { Answers } from './questions'
 
 export type Status = 'likely' | 'maybe' | 'notYet' | 'info'
@@ -6,7 +6,7 @@ export type Status = 'likely' | 'maybe' | 'notYet' | 'info'
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
-  | { type: 'table'; head: [string, string]; rows: [string, string][] }
+  | { type: 'table'; head: string[]; rows: string[][]; note?: string }
   | { type: 'call'; label: string; dial: string }
   | { type: 'link'; label: string; to: string } // 站內頁面（#/...）或官方網址
 
@@ -43,10 +43,16 @@ export function ltcBasis(a: Answers): string[] {
 
 function ltcSection(a: Answers): Section {
   const basis = ltcBasis(a)
-  const pay = selfPay(incomeGroup(a))
+  const group = incomeGroup(a)
+  const pay = selfPay(group)
+  const ex = payExample(group)
   const money: Block[] = [
-    { type: 'p', text: '照管專員到家評估後，會核定「長照需要等級」（第 2 到 8 級），等級越高，政府每月給的照顧服務額度越多：' },
-    { type: 'table', head: ['等級', '每月照顧服務額度'], rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`]) },
+    { type: 'p', text: '照管專員到家評估後，會給一個「長照等級」（第 2 到 8 級）。等級越高，政府每個月給的照顧額度越多。' },
+    ...(group === 'unknown'
+      ? ([{ type: 'table', head: ['長照等級', '政府每月額度'], rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`]) }] as Block[])
+      : []),
+    { type: 'p', text: `自己每個月大概要付多少：${pay.text}` },
+    { type: 'table', head: ex.head, rows: ex.rows, note: ex.note },
     {
       type: 'list',
       items: [
@@ -55,7 +61,6 @@ function ltcSection(a: Answers): Section {
         '輔具和居家無障礙改善：每 3 年有額度可以用（115 年 7 月起可選智慧科技輔具租賃）',
       ],
     },
-    { type: 'p', text: `自己要付多少：大約 ${pay.percent}。${pay.text}` },
   ]
   const apply: Block[] = [
     { type: 'p', text: '怎麼申請：' },
@@ -64,11 +69,12 @@ function ltcSection(a: Answers): Section {
       items: [
         '打 1966 長照專線（或找縣市長期照顧管理中心），說要申請長照',
         ...(a.inHospital === 'yes' ? ['正在住院：可以直接找醫院的「出院準備服務」，出院前就幫你接好長照'] : []),
-        '照管專員會到家裡評估',
-        '個案管理員和你一起排照顧計畫，安排服務',
+        '照管專員（照管中心派來的人）會到家裡評估',
+        '個管師（幫你排服務的人）和你一起決定要用哪些服務',
       ],
     },
     { type: 'call', label: '打 1966 申請長照', dial: '1966' },
+    { type: 'link', label: '到家評估會做什麼、要準備什麼', to: '#/guide?topic=visit' },
   ]
 
   if (a.hasCarer === 'yes') {
@@ -146,9 +152,10 @@ function diagnosisSection(a: Answers): Section | null {
           ],
         },
         { type: 'call', label: '打失智症關懷專線 0800-474-580', dial: '0800474580' },
-        { type: 'link', label: '找附近的失智共照中心', to: '#/nearby' },
+        { type: 'link', label: '找附近的失智共照中心', to: '#/nearby?type=dementia-center' },
+        { type: 'link', label: '看醫生前要準備什麼', to: '#/guide?topic=diagnose' },
       ],
-      sources: ['dementiaPlan', 'dementia1966', 'hotlines'],
+      sources: ['dementiaPlan', 'dementia1966', 'hotlines', 'dementiaManual'],
     }
   }
   return {
@@ -156,7 +163,10 @@ function diagnosisSection(a: Answers): Section | null {
     status: 'info',
     title: '記憶狀況',
     summary: '目前沒有明顯的記憶問題。如果以後常忘東忘西、迷路或個性改變，再去看醫生。',
-    blocks: [{ type: 'p', text: '衛福部有「失智症簡易辨識問卷」，例如問今天是幾月幾日、現在在哪裡。答不出來時，建議到醫院進一步檢查。' }],
+    blocks: [
+      { type: 'p', text: '衛福部有「失智症簡易辨識問卷」，例如問今天是幾月幾日、現在在哪裡。答不出來時，建議到醫院進一步檢查。' },
+      { type: 'link', label: '看失智症的十大警訊', to: '#/guide?topic=signs' },
+    ],
     sources: ['dementia1966'],
   }
 }
@@ -167,8 +177,8 @@ function stageSection(a: Answers): Section | null {
   const common: Block[] = [
     { type: 'p', text: '失智共同照護中心：已確診的人和家屬都可以找，有個案管理師幫你在不同階段安排醫療和照顧。' },
     { type: 'p', text: '失智社區服務據點：給疑似、極輕度、輕度失智的人，有動腦活動、一起吃飯，也有照顧者課程和支持團體。' },
+    { type: 'link', label: stage === 'unknown' ? '依失智程度看照護資源' : `看${STAGE_LABEL[stage]}失智能用的照護資源`, to: stage === 'unknown' ? '#/stages' : `#/stages?stage=${stage}` },
     { type: 'link', label: '找附近的失智據點、共照中心', to: '#/nearby' },
-    { type: 'link', label: '依失智程度看全部照護資源', to: stage === 'unknown' ? '#/stages' : `#/stages?stage=${stage}` },
   ]
   if (stage === 'unknown') {
     return {
@@ -180,21 +190,12 @@ function stageSection(a: Answers): Section | null {
       sources: ['dementiaPlan', 'dementia1966'],
     }
   }
-  const r = STAGE_RESOURCES[stage]
   return {
     id: 'stage',
     status: 'info',
     title: `${STAGE_LABEL[stage]}失智可以用的資源`,
-    summary: '以下是衛福部依病程整理的參考，實際要用哪些，照管專員或個管師會評估。',
-    blocks: [
-      { type: 'p', text: '給失智的人：' },
-      { type: 'list', items: r.person },
-      { type: 'p', text: '給照顧的人：' },
-      { type: 'list', items: r.carer },
-      { type: 'p', text: '醫療：' },
-      { type: 'list', items: r.medical },
-      ...common,
-    ],
+    summary: `衛福部有整理${STAGE_LABEL[stage]}失智適合用的照護資源，點下面的按鈕就能看，也能找附近哪裡有。`,
+    blocks: common,
     sources: ['dementia1966', 'dementiaPlan'],
   }
 }
@@ -317,6 +318,5 @@ export function evaluate(a: Answers): Result {
   const carer = sections.find((s) => s.id === 'carer')
   if (carer?.status === 'likely') todo.push('想請外籍看護：打 1955 或到台灣就業通辦理')
   if (carer?.status === 'maybe') todo.push('想請外籍看護：到指定醫院做巴氏量表評估')
-  todo.push('準備好身分證、健保卡；有的話也帶診斷書、身障證明、低收入戶證明')
   return { sections, todo }
 }

@@ -32,7 +32,7 @@ export const STAGE_TABLE: StageGroup[] = [
     tone: 'apricot',
     items: [
       { name: '認知促進（巷弄長照站、失智據點、文健站）', plain: '到社區據點參加動腦、健康促進活動，多出門、多和人互動。', stages: EARLY, nearby: 'community-station' },
-      { name: '權責型失智據點', plain: '失智社區服務據點，有認知促進、共餐、社會參與等活動。', stages: EARLY, nearby: 'dementia-point' },
+      { name: '失智據點（權責型失智據點）', plain: '失智社區服務據點，有認知促進、共餐、社會參與等活動。', stages: EARLY, nearby: 'dementia-point' },
       { name: '居家服務', plain: '照顧服務員到家裡，協助洗澡、吃飯、穿衣等日常照顧。', stages: MILD_UP, nearby: 'ltc-center' },
       { name: '家庭托顧', plain: '白天送到受過訓練的照顧服務員家裡照顧，人數少、像在家一樣。', stages: MILD_UP, nearby: 'family-care' },
       { name: '專業服務', plain: '復健、護理、營養等專業人員到家指導，幫助維持身體功能。', stages: MILD_UP, nearby: 'ltc-center' },
