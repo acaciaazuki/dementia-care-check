@@ -130,7 +130,7 @@ const TOPICS: Topic[] = [
           找附近的失智共同照護中心
         </BigLink>
         <CallButton dial="0800474580" hint="週一到週五 9:00–21:00">
-          失智症關懷專線 0800-474-580
+          失智症關懷專線 <span className="nowrap">0800-474-580</span>
         </CallButton>
       </>
     ),
@@ -144,7 +144,7 @@ const TOPICS: Topic[] = [
     sources: ['warningSigns'],
     body: (
       <>
-        <p>失智不是正常的老化。家人有下面的狀況，衛福部建議及早帶去看醫生：</p>
+        <p>家人有下面的狀況，衛福部建議及早帶去看醫生：</p>
         <ol className="signs">
           <li>記性變差，已經影響生活</li>
           <li>計畫事情、解決問題有困難</li>
