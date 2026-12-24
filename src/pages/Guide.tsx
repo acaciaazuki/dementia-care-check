@@ -1,4 +1,4 @@
-import { useEffect, type ReactNode } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { BigLink, CallButton, PageHeader, SourceList, type Tone } from '../components/ui'
 import {
   AlertBulbIcon,
@@ -282,7 +282,14 @@ function readTopic(): string | null {
 }
 
 export default function Guide() {
-  const topic = readTopic()
+  const [topic, setTopic] = useState(readTopic)
+
+  useEffect(() => {
+    // 同一頁裡點連結（例如從「十大警訊」跳到「去哪裡看醫生」）也要打開對應的題目
+    const on = () => setTopic(readTopic())
+    window.addEventListener('hashchange', on)
+    return () => window.removeEventListener('hashchange', on)
+  }, [])
 
   useEffect(() => {
     if (!topic) return

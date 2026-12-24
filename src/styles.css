@@ -544,7 +544,7 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
   display: flex; align-items: center; gap: 18px; padding: 18px 22px; cursor: pointer; list-style: none;
 }
 .topic > summary::-webkit-details-marker { display: none; }
-.topic > summary::before { content: none; }
+.topic > summary::before, .topic[open] > summary::before { content: none; }
 .topic { scroll-margin-top: 96px; }
 .topic > summary::after {
   content: '展開'; margin-left: auto; flex: none; font-size: 0.86rem; font-weight: 800;
