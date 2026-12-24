@@ -228,6 +228,19 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 .mini-check { background: linear-gradient(160deg, #fffaf3, #ffffff); border-color: #f3e8da; }
 .mini-check h2 { margin-top: 4px; }
 
+.answer-list { list-style: none; margin: 18px 0; padding: 0; display: grid; gap: 12px; }
+.answer-list li { margin: 0; }
+.answer-row {
+  font: inherit; text-align: left; color: var(--text); cursor: pointer;
+  display: flex; align-items: center; gap: 14px;
+  width: 100%; min-height: 76px; padding: 14px 20px;
+  border: 1.5px solid #ebe5da; border-radius: 16px; background: #fff;
+}
+.answer-row-text { display: flex; flex-direction: column; flex: 1; }
+.answer-row-text b { font-size: 1.2rem; color: var(--primary); }
+.answer-row-edit { flex: none; padding: 6px 14px; font-weight: 700; color: var(--primary); border: 2px solid var(--primary); border-radius: 99px; }
+.edited-box { margin: 18px 0; padding: 6px 22px; background: var(--ok-bg); border: 1.5px solid #bde8d5; border-radius: 18px; }
+.edited-box p { font-weight: 700; color: var(--ok); }
 .empty-box { background: #fff; border: 1.5px dashed #e3d9c8; border-radius: 16px; padding: 22px; color: #475569; text-align: center; }
 .saved-card .row { margin-top: 10px; }
 .source-list li { margin: 12px 0; }
@@ -235,6 +248,7 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 @media (hover: hover) {
   .big-btn:hover { transform: translateY(-1px); }
   .back-btn:hover { background: #e7eef7; }
+  .answer-row:hover { border-color: var(--primary); }
 }
 
 /* ===== 首頁 ===== */

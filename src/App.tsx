@@ -4,6 +4,7 @@ import { HomeHeartIcon } from './components/icons'
 import Home from './pages/Home'
 import Quiz from './pages/Quiz'
 import Result from './pages/Result'
+import EditAnswers from './pages/EditAnswers'
 import Barthel from './pages/Barthel'
 import Disability from './pages/Disability'
 import Resources from './pages/Resources'
@@ -31,6 +32,7 @@ const PAGES: Record<string, { title: string; el: () => React.ReactElement }> = {
   '#/': { title: '失智照護小幫手', el: () => <Home /> },
   '#/check': { title: '資格檢測', el: () => <Quiz /> },
   '#/result': { title: '檢測結果', el: () => <Result /> },
+  '#/edit': { title: '修改答案', el: () => <EditAnswers /> },
   '#/barthel': { title: '外籍看護與巴氏量表', el: () => <Barthel /> },
   '#/disability': { title: '身心障礙證明', el: () => <Disability /> },
   '#/resources': { title: '資源與電話', el: () => <Resources /> },

@@ -4,7 +4,7 @@ import { renderToString } from 'react-dom/server'
 vi.mock('../../storage', () => ({ appStorage: { getItem: async () => null, setItem: async () => {}, removeItem: async () => {} } }))
 ;(globalThis as any).window = { location: { hash: '#/' }, addEventListener() {}, removeEventListener() {} }
 
-const pages = ['Home', 'Quiz', 'Result', 'Barthel', 'Disability', 'Resources', 'Nearby', 'Saved', 'Privacy', 'Licenses', 'Sources', 'Stages', 'Guide']
+const pages = ['Home', 'Quiz', 'Result', 'EditAnswers', 'Barthel', 'Disability', 'Resources', 'Nearby', 'Saved', 'Privacy', 'Licenses', 'Sources', 'Stages', 'Guide']
 
 describe('每一頁都能顯示', () => {
   for (const name of pages) {

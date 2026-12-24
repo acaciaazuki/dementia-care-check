@@ -14,5 +14,7 @@
   "durable_objects": {
     "bindings": [{ "name": "VISITS", "class_name": "VisitCounter" }]
   },
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitCounter"] }]
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["VisitCounter"] }],
+  // 開 PR 時的預覽網站：故意不接瀏覽人次，預覽時不會動到正式的數字
+  "previews": {}
 }

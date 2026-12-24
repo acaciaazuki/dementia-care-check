@@ -1,6 +1,6 @@
 // Service Worker：只快取本站自己的程式檔案（HTML、JS、CSS、圖示），
 // 不快取外部網站，也不快取 /api/ 的查詢結果。
-const CACHE = 'dcc-v1'
+const CACHE = 'dcc-v2'
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/manifest.webmanifest', '/icon.svg'])))
@@ -38,7 +38,9 @@ self.addEventListener('fetch', (e) => {
         (hit) =>
           hit ||
           fetch(e.request).then((res) => {
-            if (res.ok) {
+            // 網站剛更新時，檔案可能還沒到位，伺服器會先回一頁 HTML；存起來的話版面會一直是亂的
+            const isPage = (res.headers.get('content-type') || '').includes('text/html')
+            if (res.ok && !isPage) {
               const copy = res.clone()
               caches.open(CACHE).then((c) => c.put(e.request, copy))
             }
