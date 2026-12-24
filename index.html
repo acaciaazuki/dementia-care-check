@@ -8,6 +8,32 @@
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icon-192.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
+    <script>
+      // 網站剛更新時，樣式或程式檔可能慢幾秒才到位：等 3 秒自動重新打開，一分鐘內最多 3 次
+      ;(function () {
+        var waiting = false
+        addEventListener(
+          'error',
+          function (e) {
+            var t = e.target || {}
+            if (waiting || (t.tagName !== 'SCRIPT' && t.rel !== 'stylesheet')) return
+            try {
+              var saved = (sessionStorage.getItem('dcc-reload') || '0|0').split('|')
+              var tries = Date.now() - Number(saved[1]) < 60000 ? Number(saved[0]) : 0
+              if (tries >= 3) return
+              sessionStorage.setItem('dcc-reload', tries + 1 + '|' + Date.now())
+            } catch (err) {
+              return
+            }
+            waiting = true
+            setTimeout(function () {
+              location.reload()
+            }, 3000)
+          },
+          true,
+        )
+      })()
+    </script>
     <title>失智照護小幫手</title>
   </head>
   <body>

@@ -180,3 +180,16 @@ export function pruneAnswers(a: Answers): Answers {
 export function isComplete(a: Answers): boolean {
   return visibleQuestions(a).every((q) => a[q.id] !== undefined)
 }
+
+// 把答案寫成畫面上的字
+export function answerLabel(q: Question, a: Answers): string {
+  const value = a[q.id]
+  if (q.kind === 'number') return `${value} ${q.unit ?? ''}`.trim()
+  return q.options?.find((o) => o.value === value)?.label ?? ''
+}
+
+// 修改其中一題。改完如果多出沒答過的題目，nextId 就是下一題；沒有 nextId 才算改好
+export function editAnswer(draft: Answers, id: QuestionId, value: string | number): { draft: Answers; nextId?: QuestionId } {
+  const next = pruneAnswers({ ...draft, [id]: value })
+  return { draft: next, nextId: visibleQuestions(next).find((q) => next[q.id] === undefined)?.id }
+}

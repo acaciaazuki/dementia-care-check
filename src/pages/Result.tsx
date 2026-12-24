@@ -94,7 +94,7 @@ export default function Result() {
           <SaveIcon />
           <span>{saved ? '✓ 已存到「我的紀錄」' : '存下這次結果'}</span>
         </button>
-        <button className="big-btn outline" onClick={() => go('#/check')}>
+        <button className="big-btn outline" onClick={() => go('#/edit')}>
           <EditIcon />
           <span>修改答案</span>
         </button>

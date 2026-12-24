@@ -56,7 +56,14 @@ export default function Quiz() {
   )
 }
 
-function QuestionView({ q, current, onAnswer }: { q: Question; current: unknown; onAnswer: (v: string | number) => void }) {
+interface QuestionViewProps {
+  q: Question
+  current: unknown
+  onAnswer: (v: string | number) => void
+  submitLabel?: string
+}
+
+export function QuestionView({ q, current, onAnswer, submitLabel = '下一題' }: QuestionViewProps) {
   const [text, setText] = useState(typeof current === 'number' ? String(current) : '')
   const [err, setErr] = useState('')
 
@@ -88,7 +95,7 @@ function QuestionView({ q, current, onAnswer }: { q: Question; current: unknown;
         />
         {err && <p className="error" role="alert">{err}</p>}
         <button className="big-btn" onClick={submit}>
-          <span>下一題</span>
+          <span>{submitLabel}</span>
           <ArrowIcon />
         </button>
       </>
