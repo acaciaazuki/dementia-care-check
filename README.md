@@ -27,7 +27,7 @@
 | 部署 | Cloudflare（Workers 靜態網站或 Pages）；Service Worker（`public/sw.js`）只快取本站程式檔案 |
 | iOS App | Capacitor，與網頁版共用同一份程式 |
 
-字型只用裝置內建字型（優先 Noto Sans TC），沒有字型授權問題。全站圖示都是自己畫的線條 SVG（`src/components/icons.tsx`），插畫由網站作者提供（`public/caregiver-*.webp`）。
+字型只用裝置內建字型（優先 Noto Sans TC），沒有字型授權問題。全站圖示都是自己畫的線條 SVG（`src/components/icons.tsx`），插畫由網站作者用 AI 產生（`public/caregiver-*.webp`）。
 
 ## 檔案結構
 
