@@ -43,7 +43,12 @@ export default function Privacy() {
 
       <h2>聯絡我們</h2>
       <p>
-        有問題請寫信到 <a href="mailto:acacia.qiqi@gmail.com">acacia.qiqi@gmail.com</a>。
+        隱私或網站的問題，請寫信到 <a href="mailto:acacia.qiqi@gmail.com">acacia.qiqi@gmail.com</a>。
+      </p>
+      <p>這個信箱只處理網站本身的問題，例如畫面壞掉、內容寫錯、隱私問題。</p>
+      <p>
+        <b>政府政策、長照或醫療資源的問題，我們不負責回答</b>，請打 <a href="tel:1966">1966 長照專線</a>
+        ，或問各縣市照管中心、醫院。
       </p>
     </>
   )

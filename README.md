@@ -93,7 +93,7 @@ Google 不允許在 App 內嵌網頁登入，所以 iOS 版不顯示 Google 登�
 
 ## 授權
 
-網站的文字和圖示採 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant)（要註明出處、不能營利）。首頁插畫、各機關原始資料和程式碼不在此授權內；程式碼著作權屬網站作者所有。聯絡：acacia.qiqi@gmail.com
+網站的文字和圖示採 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant)（要註明出處、不能營利）。首頁插畫、各機關原始資料和程式碼不在此授權內；程式碼著作權屬網站作者所有。聯絡：acacia.qiqi@gmail.com（只處理網站本身的問題，不回答政府政策和醫療資源問題）
 
 ## 隱私
 
