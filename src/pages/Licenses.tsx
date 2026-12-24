@@ -75,8 +75,25 @@ export default function Licenses() {
         <li>「唸給我聽」使用瀏覽器內建的語音功能（Web Speech API）。</li>
       </ul>
 
-      <h2>著作權</h2>
-      <p>本站的文字、圖示和程式碼，著作權屬網站作者所有。</p>
+      <h2>轉載與著作權</h2>
+      <p>
+        歡迎非營利轉載本站的文字和圖示，採用
+        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">
+          創用 CC 姓名標示-非商業性 4.0 國際授權（CC BY-NC 4.0）
+        </a>
+        ：
+      </p>
+      <ul>
+        <li>可以轉載、分享，也可以改寫。</li>
+        <li>要註明出處：「失智照護小幫手」和本站網址。</li>
+        <li>不能拿去賣錢或用在營利用途。</li>
+      </ul>
+      <p>首頁插畫、各機關的原始資料，以及本站程式碼不在這個授權範圍內。程式碼的著作權屬網站作者所有。想做上面以外的用途，請先寫信詢問。</p>
+
+      <h2>聯絡我們</h2>
+      <p>
+        有問題或想轉載，請寫信到 <a href="mailto:acacia.qiqi@gmail.com">acacia.qiqi@gmail.com</a>。
+      </p>
     </>
   )
 }

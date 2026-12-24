@@ -91,6 +91,10 @@ npx cap open ios   # 用 Xcode 開啟，選手機後按執行
 
 Google 不允許在 App 內嵌網頁登入，所以 iOS 版不顯示 Google 登入。
 
+## 授權
+
+網站的文字和圖示採 [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant)（要註明出處、不能營利）。首頁插畫、各機關原始資料和程式碼不在此授權內；程式碼著作權屬網站作者所有。聯絡：acacia.qiqi@gmail.com
+
 ## 隱私
 
 檢測答案只存在使用者裝置上；Google 同步只用使用者自己雲端硬碟的應用程式專用資料夾。詳見網站「隱私權政策」頁。
