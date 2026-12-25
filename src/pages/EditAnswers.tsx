@@ -1,3 +1,4 @@
+import YesNoMark from '../components/YesNoMark'
 import { useState } from 'react'
 import { BigLink, PageHeader, go } from '../components/ui'
 import { BackIcon, EditIcon, QuizIcon } from '../components/icons'
@@ -82,7 +83,10 @@ export default function EditAnswers() {
             <button className="answer-row" onClick={() => show({ id: q.id, first: true, draft: answers })}>
               <span className="answer-row-text">
                 <span>{q.title}</span>
-                <b>{answerLabel(q, answers)}</b>
+                <b className="yn-inline">
+                  <YesNoMark value={answers[q.id]} />
+                  {answerLabel(q, answers)}
+                </b>
               </span>
               <span className="answer-row-edit">修改</span>
             </button>

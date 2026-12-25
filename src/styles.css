@@ -650,3 +650,8 @@ a.chip { text-decoration: none; text-align: center; }
 .share-btn.line { background: #15703a; color: #fff; }
 .share-msg { margin: 0; font-size: 0.95rem; font-weight: 700; color: #15703a; overflow-wrap: anywhere; }
 .share-msg:not(:empty) { margin-top: 10px; }
+
+/* 是＝綠圈、否＝紅叉：不識字也分得出來 */
+.yn-mark { flex: none; width: 2.1em; height: 2.1em; border-radius: 50%; }
+.yn-inline { display: inline-flex; align-items: center; gap: 0.45rem; }
+.yn-inline .yn-mark { width: 1.5em; height: 1.5em; }
