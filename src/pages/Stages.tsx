@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { BigLink, CallButton, PageHeader, SourceList } from '../components/ui'
 import { CheckListIcon } from '../components/icons'
+import StageArt from '../components/StageArt'
+import { FACILITY_MONTHLY, fmt } from '../data/info'
 import { STAGES, type ServiceStage } from '../data/services'
 import { STAGE_TABLE } from '../data/stageTable'
 
@@ -42,22 +44,35 @@ export default function Stages() {
 
       <section className="stage-filter" aria-label="選擇失智程度">
         <p className="stage-filter-title">失智程度是？（看診單上的「CDR」就是失智程度的分數）</p>
+        <div className="stage-cards">
+          {STAGES.map((s) => {
+            const on = stage === s.id && view === 'stage'
+            return (
+              <button key={s.id} className={`stage-card ${s.id}${on ? ' active' : ''}`} aria-pressed={on} onClick={() => choose(s.id)}>
+                <StageArt stage={s.id} />
+                <span className="stage-card-text">
+                  <span className="stage-card-name">
+                    {s.label}
+                    <span className="stage-card-cdr">{s.cdr}</span>
+                  </span>
+                  <span className="stage-card-note">{STAGE_NOTE[s.id]}</span>
+                </span>
+              </button>
+            )
+          })}
+        </div>
         <div className="stage-filter-btns">
-          {STAGES.map((s) => (
-            <button key={s.id} className={`chip big${stage === s.id && view === 'stage' ? ' active' : ''}`} aria-pressed={stage === s.id && view === 'stage'} onClick={() => choose(s.id)}>
-              {s.label}
-              <span className="chip-sub">{s.cdr}</span>
-            </button>
-          ))}
           <button className={`chip big${view === 'table' ? ' active' : ''}`} aria-pressed={view === 'table'} onClick={() => setView('table')}>
-            全部對照
-            <span className="chip-sub">一次看完</span>
+            四個程度一次對照
           </button>
+          <a className="chip big" href="/stages.png" target="_blank" rel="noopener noreferrer">
+            圖片版，傳給家人
+          </a>
         </div>
       </section>
 
       {view === 'stage' && !current && (
-        <div className="empty-box">請先點上面的失智程度。不知道程度的話，可以問醫生，或點「全部對照」一次看完。</div>
+        <div className="empty-box">請先點上面的失智程度。不知道程度的話，可以問醫生，或點「四個程度一次對照」。</div>
       )}
 
       {view === 'stage' && current && (
@@ -68,6 +83,11 @@ export default function Stages() {
             </span>
             {STAGE_NOTE[current.id]}
           </p>
+          {(current.id === 'moderate' || current.id === 'severe') && (
+            <BigLink to="#/guide?topic=facility" outline hint="看條件和怎麼申請">
+              要住機構，每月最多補助 {fmt(FACILITY_MONTHLY)} 元
+            </BigLink>
+          )}
           <div className="res-groups">
             {STAGE_TABLE.map((g) => {
               const items = g.items.filter((it) => it.stages.includes(current.id))
@@ -139,7 +159,7 @@ export default function Stages() {
       <div className="notice">
         <span>衛福部註明：以上僅供參考，實際照顧需要需經專業評估個案需求。想知道能用哪些，可以打 1966，請照管專員（照管中心派來的人）到家評估。</span>
       </div>
-      <SourceList ids={['dementia1966']} />
+      <SourceList ids={['dementia1966', 'facilitySubsidy']} />
       <CallButton dial="1966">打 1966 問長照服務</CallButton>
     </>
   )

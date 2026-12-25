@@ -30,6 +30,16 @@ export const LTC_MONTHLY: { level: number; amount: number }[] = [
   { level: 8, amount: 36180 },
 ]
 
+// 有請外籍看護的家庭：每月額度只能用 30%，而且只能用在照服員到家的居家照顧以外的服務（到宅沐浴車例外）。
+// 來源：ltcLaw 第 10 條
+export const CARER_SHARE = 30
+export const CARER_RULE = `有請外籍看護的家庭，每月額度只能用 ${CARER_SHARE}%，可以用在日間照顧、家庭托顧、專業服務，不能用照服員到家的居家服務（到宅沐浴車例外）。`
+export const monthlyLimits = (hasCarer = false) =>
+  hasCarer ? LTC_MONTHLY.map((l) => ({ level: l.level, amount: Math.floor((l.amount * CARER_SHARE) / 100) })) : LTC_MONTHLY
+
+// 住宿式機構的補助。來源：facilitySubsidy（115 到 117 年適用）
+export const FACILITY_MONTHLY = 15000
+
 // 喘息服務每年額度。來源：ltcIntro
 export const RESPITE = { low: 32340, high: 48510 } // 2–6 級、7–8 級
 
@@ -54,25 +64,27 @@ export function selfPay(income: IncomeGroup): { text: string; percent: string } 
 }
 
 // 自己每月最多付多少（用滿當月照顧服務額度時）。比例依 ltcAmounts 附表五：第一類（低收、中低收）0%、第二類 5%、第三類（一般戶）16%。
-export function payExample(income: IncomeGroup): { head: string[]; rows: string[][]; note: string } {
+export function payExample(income: IncomeGroup, hasCarer = false): { head: string[]; rows: string[][]; note: string } {
   const pct = (amount: number, p: number) => `${fmt(Math.round((amount * p) / 100))} 元`
+  const limits = monthlyLimits(hasCarer)
+  const quota = hasCarer ? `每月可用額度（${CARER_SHARE}%）` : '政府每月額度'
   const note = '這是「當月額度全部用完」時自己最多付的錢；用得少就付得少。實際等級和金額由照管中心核定。'
   if (income === 'low' || income === 'midlow') {
     return {
-      head: ['長照等級', '政府每月額度', '自己要付'],
-      rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, '大多不用付']),
+      head: ['長照等級', quota, '自己要付'],
+      rows: limits.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, '大多不用付']),
       note,
     }
   }
   if (income === 'none') {
-    return { head: ['長照等級', '政府每月額度', '自己最多付（16%）'], rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, pct(l.amount, 16)]), note }
+    return { head: ['長照等級', quota, '自己最多付（16%）'], rows: limits.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, pct(l.amount, 16)]), note }
   }
   if (income === 'subsidy') {
-    return { head: ['長照等級', '政府每月額度', '自己最多付（5%）'], rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, pct(l.amount, 5)]), note: `${note}有些人核定為 0%，不用付。` }
+    return { head: ['長照等級', quota, '自己最多付（5%）'], rows: limits.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`, pct(l.amount, 5)]), note: `${note}有些人核定為 0%，不用付。` }
   }
   return {
     head: ['長照等級', '一般家庭（16%）', '有領生活津貼（5%）'],
-    rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, pct(l.amount, 16), pct(l.amount, 5)]),
+    rows: limits.map((l) => [`第 ${l.level} 級`, pct(l.amount, 16), pct(l.amount, 5)]),
     note: `表格是自己每月最多付的錢。${note}低收入戶、中低收入戶大多不用付。`,
   }
 }

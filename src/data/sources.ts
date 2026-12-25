@@ -21,7 +21,7 @@ export const SOURCES: Record<string, Source> = {
   },
   ltcLaw: {
     id: 'ltcLaw',
-    title: '長期照顧服務申請及給付辦法（第 2 條申請資格、第 14 條部分負擔）',
+    title: '長期照顧服務申請及給付辦法（第 2 條申請資格、第 10 條外籍看護家庭額度、第 14 條部分負擔）',
     org: '全國法規資料庫',
     url: 'https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=L0070059',
     date: '114-06-19 修正',
@@ -145,6 +145,13 @@ export const SOURCES: Record<string, Source> = {
     url: 'https://health.tainan.gov.tw/warehouse/8EC851FE-5785-4D59-BA12-25249B203DF7/F_1764053728372e.pdf',
     date: '114-11',
   },
+  facilitySubsidy: {
+    id: 'facilitySubsidy',
+    title: '住宿式服務機構使用者補助方案（核定本）',
+    org: '衛生福利部',
+    url: 'https://www.mohw.gov.tw/dl-102464-0fdda332-2964-4525-a998-cb55761c255c.html',
+    date: '115-08-28',
+  },
   fingerprint: {
     id: 'fingerprint',
     title: '申請自願捺印指紋建檔',
@@ -189,7 +196,13 @@ export const SOURCES: Record<string, Source> = {
   },
 }
 
+export const SITE_URL = 'https://dementia-care-check.s3311453038.workers.dev/'
+
 export const LINKS = {
+  // 同一位作者做的長照網站
+  ltcHelper: 'https://ltc-helper.s3311453038.workers.dev/',
+  ltcHelperFacility: 'https://ltc-helper.s3311453038.workers.dev/#/facility',
+  ltcHelperCost: 'https://ltc-helper.s3311453038.workers.dev/#/cost',
   ltcMap: 'https://ltcpgis.mohw.gov.tw/',
   ltcOnlineApply: 'https://1966.gov.tw/LTC/cp-6533-70777-207.html',
   dementiaCare: 'https://1966.gov.tw/LTC/cp-6456-69825-207.html',

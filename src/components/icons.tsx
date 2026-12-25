@@ -302,3 +302,17 @@ export const DictionaryIcon = () => (
     <path d="M9.5 13l2.5-6 2.5 6M10.4 11h3.2" />
   </svg>
 )
+
+export const ShareIcon = () => (
+  <svg {...base}>
+    <path d="M12 15V4M8 7.5 12 3.5l4 4" />
+    <path d="M7 11H6a1.5 1.5 0 0 0-1.5 1.5v6A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-6A1.5 1.5 0 0 0 18 11h-1" />
+  </svg>
+)
+
+export const LinkIcon = () => (
+  <svg {...base}>
+    <path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1" />
+    <path d="M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1" />
+  </svg>
+)

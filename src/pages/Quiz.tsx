@@ -1,3 +1,4 @@
+import YesNoMark from '../components/YesNoMark'
 import { useState } from 'react'
 import { go } from '../components/ui'
 import { ArrowIcon, BackIcon } from '../components/icons'
@@ -113,6 +114,7 @@ export function QuestionView({ q, current, onAnswer, submitLabel = '下一題' }
           aria-pressed={current === o.value}
           onClick={() => onAnswer(o.value)}
         >
+          <YesNoMark value={o.value} />
           <span>
             {current === o.value ? `✓ ${o.label}（上次選的）` : o.label}
             {o.hint && <span className="hint">{o.hint}</span>}

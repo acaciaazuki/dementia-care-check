@@ -3,7 +3,7 @@
   --bg: #faf8f5;
   --text: #1e293b;
   --muted: #475569;
-  --soft-text: #64748b;
+  --soft-text: #556377;
   --primary: #10417a;
   --primary-dark: #0b2f5a;
   --line: #1e293b;
@@ -167,7 +167,7 @@ footer.foot {
   display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 28px;
   font-size: 0.86rem;
 }
-footer.foot a { color: var(--soft-text); padding: 8px 2px; text-underline-offset: 4px; }
+footer.foot a { color: var(--soft-text); padding: 11px 2px; text-underline-offset: 4px; }
 
 
 
@@ -200,7 +200,7 @@ footer.foot a { color: var(--soft-text); padding: 8px 2px; text-underline-offset
 .qcard.sky { background: #eff5fc; border-color: #c9d8ea; }
 .qcard.sky .qcard-icon { background: #dbe7f5; color: #10417a; }
 button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
-.qcard-ext { margin-left: auto; color: #64748b; display: inline-flex; flex: none; }
+.qcard-ext { margin-left: auto; color: #556377; display: inline-flex; flex: none; }
 .cards.one { grid-template-columns: minmax(0, 1fr); gap: 14px; margin: 14px 0; }
 
 .quiz-panel {
@@ -382,7 +382,7 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
   min-height: 56px; min-width: 88px; padding: 6px 16px; line-height: 1.25;
   border-radius: 14px; border: 2px solid #c9d8ea; background: #fff; color: #10417a;
 }
-.chip-sub { font-size: 0.75rem; font-weight: 600; color: #64748b; }
+.chip-sub { font-size: 0.75rem; font-weight: 600; color: #556377; }
 .chip.active { background: #10417a; border-color: #10417a; color: #fff; }
 .chip.active .chip-sub { color: #dbe7f5; }
 
@@ -488,6 +488,7 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 
 /* ===== 依失智程度看照護資源 ===== */
 .chip.big { min-height: 64px; min-width: 110px; font-size: 1.1rem; }
+a.chip { text-decoration: none; text-align: center; }
 .stage-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 700; margin: 4px 0 18px; }
 .stage-intro .stage { font-size: 1rem; padding: 4px 14px; }
 .res-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -496,13 +497,13 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 .res-group.coral { background: #fff0f0; border-color: #f7d1d1; }
 .res-group.sky { background: #eff5fc; border-color: #c9d8ea; }
 .res-group h2 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 16px 0 6px; }
-.res-group-sub { font-size: 0.86rem; font-weight: 700; color: #64748b; }
+.res-group-sub { font-size: 0.86rem; font-weight: 700; color: #556377; }
 .res-group ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
 .res-group.apricot ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .res-group li { background: rgba(255, 255, 255, 0.75); border-radius: 12px; padding: 12px 14px; margin: 0; display: flex; flex-direction: column; gap: 2px; }
 .res-group li b { font-size: 1.05rem; color: #1e293b; }
 .res-plain { color: #334155; line-height: 1.6; }
-.res-link { align-self: flex-start; margin-top: 4px; font-weight: 800; font-size: 0.95rem; padding: 6px 0; text-underline-offset: 4px; }
+.res-link { align-self: flex-start; margin-top: 4px; font-weight: 800; font-size: 0.95rem; padding: 10px 0; text-underline-offset: 4px; }
 
 .matrix-card { background: #fff; border: 1px solid #eae5dd; border-radius: 16px; padding: 22px 24px; }
 .matrix-card h2 { margin-top: 0; }
@@ -613,3 +614,44 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 .visit-count { margin: 0; font-size: 0.95rem; color: var(--soft-text); }
 .visit-count b { color: var(--text); font-size: 1.05rem; }
 .visit-note { display: inline-block; font-size: 0.82rem; margin-left: 4px; }
+
+/* 失智程度的圖卡 */
+.stage-cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 12px; }
+.stage-card {
+  display: flex; flex-direction: column; padding: 0; overflow: hidden; text-align: left;
+  font: inherit; color: var(--text); background: #fff; cursor: pointer;
+  border: 2.5px solid #e4ddd0; border-radius: 18px;
+}
+.stage-art { display: block; width: 100%; height: auto; flex: none; }
+.stage-card-text { display: flex; flex-direction: column; gap: 4px; padding: 10px 14px 14px; }
+.stage-card-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: 1.17rem; font-weight: 800; line-height: 1.35; }
+.stage-card-cdr { font-size: 0.86rem; font-weight: 700; color: var(--muted); }
+.stage-card-note { font-size: 0.92rem; line-height: 1.5; color: #334155; }
+.stage-card.active { border-color: #10417a; box-shadow: 0 0 0 3px #c9d8ea; }
+.stage-card.active .stage-card-name::before { content: '✓'; color: #10417a; margin-right: -4px; }
+@media (hover: hover) { .stage-card:hover { border-color: #7f9cc0; } .stage-card.active:hover { border-color: #10417a; } }
+@media (max-width: 900px) { .stage-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) {
+  .stage-cards { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .stage-card { flex-direction: row; align-items: center; }
+  .stage-card .stage-art { width: 42%; height: auto; align-self: stretch; }
+  .stage-card-text { flex: 1; padding: 10px 12px; }
+}
+
+/* 傳給家人 */
+.share-box { margin: 26px 0 0; padding: 18px 22px 16px; border-radius: 18px; border: 1.5px solid #bde8d5; background: #ecfdf5; }
+.share-title { margin: 0 0 12px; font-size: 1.1rem; font-weight: 800; }
+.share-btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.share-btn {
+  flex: 1 1 200px; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 60px; padding: 10px 18px; font: inherit; font-size: 1.1rem; font-weight: 800;
+  border-radius: 14px; border: 2px solid #15703a; background: #fff; color: #15703a; text-decoration: none; cursor: pointer;
+}
+.share-btn.line { background: #15703a; color: #fff; }
+.share-msg { margin: 0; font-size: 0.95rem; font-weight: 700; color: #15703a; overflow-wrap: anywhere; }
+.share-msg:not(:empty) { margin-top: 10px; }
+
+/* 是＝綠圈、否＝紅叉：不識字也分得出來 */
+.yn-mark { flex: none; width: 2.1em; height: 2.1em; border-radius: 50%; }
+.yn-inline { display: inline-flex; align-items: center; gap: 0.45rem; }
+.yn-inline .yn-mark { width: 1.5em; height: 1.5em; }

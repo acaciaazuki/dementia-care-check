@@ -72,3 +72,29 @@ describe('payExample', () => {
     expect(payExample('unknown').head).toEqual(['長照等級', '一般家庭（16%）', '有領生活津貼（5%）'])
   })
 })
+
+describe('有請外籍看護的額度', () => {
+  const text = (a: Answers) => JSON.stringify(sec(a, 'ltc'))
+  it('金額是原本的 30%，並說明不能用居家服務', () => {
+    const t = text({ ...base, hasCarer: 'yes', wantCarer: undefined })
+    expect(t).toContain('3,006 元') // 第 2 級 10,020 的 30%
+    expect(t).not.toContain('10,020 元')
+    expect(t).toContain('不能用照服員到家的居家服務')
+  })
+  it('沒有請外籍看護，金額不變', () => {
+    expect(text(base)).toContain('10,020 元')
+    expect(text(base)).not.toContain('30%')
+  })
+  it('不知道經濟狀況時也一樣算 30%', () => {
+    const t = text({ ...base, hasCarer: 'yes', wantCarer: undefined, income: 'unknown', subsidy: 'unsure' })
+    expect(t).toContain('3,006 元')
+    expect(t).not.toContain('10,020 元')
+  })
+})
+
+describe('住機構的補助', () => {
+  it('中度以上才提', () => {
+    expect(JSON.stringify(sec({ ...base, stage: 'severe' }, 'stage'))).toContain('15,000 元')
+    expect(JSON.stringify(sec({ ...base, stage: 'mild' }, 'stage'))).not.toContain('15,000 元')
+  })
+})

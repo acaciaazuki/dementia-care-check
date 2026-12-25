@@ -3,6 +3,7 @@ import { BigLink, CallButton, PageHeader, SourceList, type Tone } from '../compo
 import {
   AlertBulbIcon,
   BookIcon,
+  BuildingIcon,
   CoinIcon,
   DictionaryIcon,
   DoorIcon,
@@ -12,7 +13,7 @@ import {
   type IconComp,
 } from '../components/icons'
 import { LINKS } from '../data/sources'
-import { LTC_MONTHLY, fmt } from '../data/info'
+import { CARER_RULE, FACILITY_MONTHLY, LTC_MONTHLY, fmt } from '../data/info'
 
 type Topic = { id: string; title: string; hint: string; tone: Tone; Icon: IconComp; body: ReactNode; sources: string[] }
 
@@ -65,6 +66,13 @@ const TOPICS: Topic[] = [
             舉例：評到第 2 級的一般家庭，當月額度 {fmt(LTC_MONTHLY[0].amount)} 元全部用完，自己最多付 {pct(LTC_MONTHLY[0].amount, 16)} 元；用得少就付得少。
           </p>
         </div>
+        <p>
+          <b>有請外籍看護：</b>
+          {CARER_RULE}表格的金額也會變成大約 30%。
+        </p>
+        <BigLink to={LINKS.ltcHelperCost} outline hint="在「長照申請小幫手」選服務和次數">
+          算算看每個月要付多少
+        </BigLink>
         <p>等級是照管專員到家評估後才知道的，實際金額以照管中心核定為準。</p>
       </>
     ),
@@ -160,6 +168,47 @@ const TOPICS: Topic[] = [
         <BigLink to="#/guide?topic=diagnose" outline>
           要去哪裡看醫生
         </BigLink>
+      </>
+    ),
+  },
+  {
+    id: 'facility',
+    title: '要住機構，有補助嗎？',
+    hint: '每個月最多多少錢、怎麼申請',
+    tone: 'mint',
+    Icon: BuildingIcon,
+    sources: ['facilitySubsidy'],
+    body: (
+      <>
+        <p>
+          有。符合條件的人，每個月最多補助 <b>{fmt(FACILITY_MONTHLY)} 元</b>，但不會超過自己實際付的住宿費用。
+        </p>
+        <p>
+          <b>誰可以領：</b>住在可以補助的機構，而且符合下面其中一項：
+        </p>
+        <ul>
+          <li>長照等級第 4 級以上</li>
+          <li>有中度以上的身心障礙證明，而且還在有效期限內</li>
+        </ul>
+        <p>
+          <b>要先知道：</b>
+        </p>
+        <ul>
+          <li>還沒有長照等級，也沒有證明：先打 1966 申請評估。</li>
+          <li>領補助的月份，不能同時用長照的服務，例如到家照顧、日間照顧、交通接送。</li>
+          <li>已經領其他住機構的補助，不能重複領，先問縣市政府。</li>
+          <li>安養機構的床位不能申請。</li>
+        </ul>
+        <p>
+          <b>怎麼申請：</b>準備申請書、他的身分證影本、機構的契約書、存摺影本，加上長照等級核定函或身心障礙證明，向機構所在地的縣市政府申請。很多機構可以幫忙送。
+        </p>
+        <p>錢是分兩次審查後才匯給你，在這之前機構費用要先自己付。116 年要在 12 月 16 日以前申請。</p>
+        <BigLink to={LINKS.ltcHelperFacility} outline hint="在「長照申請小幫手」回答幾題">
+          看他適合哪一種機構、可以領多少
+        </BigLink>
+        <CallButton dial="1966" hint="前 5 分鐘免費">
+          打 1966 問住機構的補助
+        </CallButton>
       </>
     ),
   },

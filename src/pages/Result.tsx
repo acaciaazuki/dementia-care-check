@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { BigLink, Blocks, Disclaimer, PageHeader, SourceList, STATUS_LABEL, go } from '../components/ui'
+import { ShareResult } from '../components/Share'
 import { EditIcon, PrinterIcon, QuizIcon, RefreshIcon, ResultIcon, SaveIcon } from '../components/icons'
 import { CHECKED_DATE } from '../data/sources'
 import { evaluate } from '../logic/evaluate'
@@ -59,6 +60,8 @@ export default function Result() {
           到家評估要準備什麼？點這裡看
         </a>
       </section>
+
+      <ShareResult todo={todo} />
 
       <h2 className="result-heading">每一項的結果</h2>
       <p className="result-lead">點「看詳細說明」可以看怎麼申請、要付多少錢。</p>

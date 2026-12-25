@@ -1,3 +1,4 @@
+import YesNoMark from './YesNoMark'
 import { useState, type ReactNode } from 'react'
 import { BackIcon } from './icons'
 
@@ -44,9 +45,11 @@ export default function MiniCheck({ steps, title }: { steps: MiniStep[]; title: 
           {step.help && <p className="help">{step.help}</p>}
           <div className="mini-btns">
             <button className="big-btn" onClick={() => pick(step.yes)}>
+              <YesNoMark value="yes" />
               是
             </button>
             <button className="big-btn outline" onClick={() => pick(step.no)}>
+              <YesNoMark value="no" />
               {step.unsureAsNo ? '否／不知道' : '否'}
             </button>
           </div>
