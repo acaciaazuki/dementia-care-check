@@ -488,6 +488,7 @@ button.qcard { font: inherit; width: 100%; text-align: left; cursor: pointer; }
 
 /* ===== 依失智程度看照護資源 ===== */
 .chip.big { min-height: 64px; min-width: 110px; font-size: 1.1rem; }
+a.chip { text-decoration: none; text-align: center; }
 .stage-intro { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-size: 1.05rem; font-weight: 700; margin: 4px 0 18px; }
 .stage-intro .stage { font-size: 1rem; padding: 4px 14px; }
 .res-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
