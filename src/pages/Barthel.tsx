@@ -1,7 +1,7 @@
 import MiniCheck from '../components/MiniCheck'
 import { CallButton, Disclaimer, LinkCard, PageHeader, SourceList } from '../components/ui'
 import { BriefcaseIcon, CaregiverIcon } from '../components/icons'
-import { BARTHEL_ITEMS } from '../data/info'
+import { BARTHEL_ITEMS, CARER_RULE, LTC_MONTHLY, fmt, monthlyLimits } from '../data/info'
 import { LINKS } from '../data/sources'
 
 const Ok = ({ title, children }: { title: string; children?: React.ReactNode }) => (
@@ -83,13 +83,14 @@ export default function Barthel() {
       </ol>
 
       <h2>請了外籍看護，還能用長照嗎？</h2>
-      <p>可以。114 年 9 月 1 日起，請外籍看護的家庭也能在核定額度內使用日間照顧和家庭托顧。</p>
+      <p>可以，但能用的比較少。{CARER_RULE}</p>
+      <p>例如評到第 5 級，原本每月額度 {fmt(LTC_MONTHLY[3].amount)} 元，有請外籍看護時可以用 {fmt(monthlyLimits(true)[3].amount)} 元。</p>
 
       <div className="cards one">
         <LinkCard to={LINKS.taiwanJobs} title="台灣就業通" hint="外籍看護國內求才登記" tone="apricot" Icon={BriefcaseIcon} />
       </div>
       <CallButton dial="1955">打 1955 勞動部專線</CallButton>
-      <SourceList ids={['carer80', 'carerQualify', 'carerExempt', 'ltcNews']} />
+      <SourceList ids={['carer80', 'carerQualify', 'carerExempt', 'ltcLaw', 'ltcNews']} />
       <Disclaimer />
     </>
   )

@@ -1,4 +1,4 @@
-import { LTC_MONTHLY, RESPITE, STAGE_LABEL, TRANSPORT, fmt, payExample, selfPay, type IncomeGroup } from '../data/info'
+import { CARER_RULE, FACILITY_MONTHLY, monthlyLimits, RESPITE, STAGE_LABEL, TRANSPORT, fmt, payExample, selfPay, type IncomeGroup } from '../data/info'
 import type { Answers } from './questions'
 
 export type Status = 'likely' | 'maybe' | 'notYet' | 'info'
@@ -45,11 +45,13 @@ function ltcSection(a: Answers): Section {
   const basis = ltcBasis(a)
   const group = incomeGroup(a)
   const pay = selfPay(group)
-  const ex = payExample(group)
+  const hasCarer = a.hasCarer === 'yes'
+  const ex = payExample(group, hasCarer)
   const money: Block[] = [
     { type: 'p', text: '照管專員到家評估後，會給一個「長照等級」（第 2 到 8 級）。等級越高，政府每個月給的照顧額度越多。' },
+    ...(hasCarer ? ([{ type: 'p', text: `${CARER_RULE}下面的金額已經算成 30%。` }] as Block[]) : []),
     ...(group === 'unknown'
-      ? ([{ type: 'table', head: ['長照等級', '政府每月額度'], rows: LTC_MONTHLY.map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`]) }] as Block[])
+      ? ([{ type: 'table', head: ['長照等級', hasCarer ? '每月可用額度（30%）' : '政府每月額度'], rows: monthlyLimits(hasCarer).map((l) => [`第 ${l.level} 級`, `${fmt(l.amount)} 元`]) }] as Block[])
       : []),
     { type: 'p', text: `自己每個月大概要付多少：${pay.text}` },
     { type: 'table', head: ex.head, rows: ex.rows, note: ex.note },
@@ -77,8 +79,8 @@ function ltcSection(a: Answers): Section {
     { type: 'link', label: '到家評估會做什麼、要準備什麼', to: '#/guide?topic=visit' },
   ]
 
-  if (a.hasCarer === 'yes') {
-    apply.push({ type: 'p', text: '家裡有外籍看護也可以申請長照。114 年 9 月 1 日起，請外籍看護的家庭可以在核定額度內使用日間照顧和家庭托顧。' })
+  if (hasCarer) {
+    apply.push({ type: 'p', text: '家裡有外籍看護也可以申請長照，但能用的額度和服務比較少，看下面的說明。114 年 9 月 1 日起，日間照顧和家庭托顧也可以用。' })
   }
 
   if (a.needsHelp === 'yes' && basis.length > 0) {
@@ -88,7 +90,7 @@ function ltcSection(a: Answers): Section {
       title: '長照服務',
       summary: `很可能可以申請。符合的條件：${basis.join('、')}，而且生活需要別人幫忙。`,
       blocks: [...apply, ...money],
-      sources: ['ltcLaw', 'ltcApply', 'ltcAmounts', 'ltcIntro', ...(a.hasCarer === 'yes' ? ['ltcNews'] : [])],
+      sources: ['ltcLaw', 'ltcApply', 'ltcAmounts', 'ltcIntro', ...(hasCarer ? ['ltcNews'] : [])],
     }
   }
   if (a.needsHelp === 'yes') {
@@ -190,13 +192,20 @@ function stageSection(a: Answers): Section | null {
       sources: ['dementiaPlan', 'dementia1966'],
     }
   }
+  const facility: Block[] =
+    stage === 'moderate' || stage === 'severe'
+      ? [
+          { type: 'p', text: `家裡照顧不來，要住機構時：長照等級第 4 級以上，或有中度以上的身心障礙證明，每個月最多補助 ${fmt(FACILITY_MONTHLY)} 元。` },
+          { type: 'link', label: '看住機構的補助怎麼申請', to: '#/guide?topic=facility' },
+        ]
+      : []
   return {
     id: 'stage',
     status: 'info',
     title: `${STAGE_LABEL[stage]}失智可以用的資源`,
     summary: `衛福部有整理${STAGE_LABEL[stage]}失智適合用的照護資源。打開「看詳細說明」，點按鈕就能看，也能找附近哪裡有。`,
-    blocks: common,
-    sources: ['dementia1966', 'dementiaPlan'],
+    blocks: [...common, ...facility],
+    sources: ['dementia1966', 'dementiaPlan', ...(facility.length ? ['facilitySubsidy'] : [])],
   }
 }
 
