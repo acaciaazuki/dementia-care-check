@@ -65,6 +65,9 @@ export default function Stages() {
           <button className={`chip big${view === 'table' ? ' active' : ''}`} aria-pressed={view === 'table'} onClick={() => setView('table')}>
             四個程度一次對照
           </button>
+          <a className="chip big" href="/stages.png" target="_blank" rel="noopener noreferrer">
+            打開圖片版，可以存下來傳給家人
+          </a>
         </div>
       </section>
 
