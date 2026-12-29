@@ -43,7 +43,7 @@ function PkgTable({ rows }: { rows: string[][] }) {
 export default function Licenses() {
   return (
     <>
-      <PageHeader title="授權與免責聲明" lead="最後更新：115 年 12 月 24 日" tone="lavender" Icon={ScaleIcon} />
+      <PageHeader title="授權與免責聲明" lead="最後更新：115 年 12 月 29 日" tone="lavender" Icon={ScaleIcon} />
 
       <h2>免責聲明</h2>
       <ul>
@@ -78,13 +78,14 @@ export default function Licenses() {
       <h2>轉載與著作權</h2>
       <p>
         歡迎非營利轉載本站的文字和圖示，採用
-        <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">
-          創用 CC 姓名標示-非商業性 4.0 國際授權（CC BY-NC 4.0）
+        <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh-hant" target="_blank" rel="noopener noreferrer">
+          創用 CC 姓名標示-非商業性-禁止改作 4.0 國際授權（CC BY-NC-ND 4.0）
         </a>
         ：
       </p>
       <ul>
-        <li>可以轉載、分享，也可以改寫。</li>
+        <li>可以照原樣轉載、分享。</li>
+        <li>不能改寫。改過的內容不能公開或傳給別人。</li>
         <li>要註明出處：「失智照護小幫手」和本站網址。</li>
         <li>不能拿去賣錢或用在營利用途。</li>
       </ul>
