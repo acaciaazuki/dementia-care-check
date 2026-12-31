@@ -99,6 +99,7 @@ export default function App() {
         </footer>
         <div className="foot-meta no-print">
           <VisitCount />
+          <p className="publisher">發布者：acacia</p>
         </div>
       </main>
     </>
