@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { PageHeader, go } from '../components/ui'
 import { CloudIcon, FolderIcon } from '../components/icons'
 import { useStore } from '../store/useStore'
-import { download, googleEnabled, hasToken, merge, signIn, signOut, upload } from '../sync/google'
+import { googleEnabled, hasToken, signIn, signOut, syncSaved } from '../sync/google'
 
 export default function Saved() {
   const saved = useStore((s) => s.saved)
@@ -27,10 +27,7 @@ export default function Saved() {
         const email = await signIn()
         useStore.getState().setGoogle(email)
       }
-      const cloud = (await download()) ?? []
-      const merged = merge(useStore.getState().saved, cloud)
-      useStore.getState().replaceSaved(merged)
-      await upload(merged)
+      await syncSaved()
       useStore.getState().setLastSync(new Date().toISOString())
       setMsg('✓ 已同步到你的 Google 雲端硬碟')
     } catch (e) {

@@ -2,7 +2,7 @@
 // 資料只存在使用者自己 Google 雲端硬碟的「應用程式資料夾」（appDataFolder），
 // 這個資料夾只有本網站能讀寫，其他人和其他程式都看不到。
 import { Capacitor } from '@capacitor/core'
-import type { SavedResult } from '../store/useStore'
+import { useStore, type SavedResult, type SyncData } from '../store/useStore'
 
 const CLIENT_ID = (import.meta.env.VITE_GOOGLE_CLIENT_ID as string | undefined) ?? ''
 const SCOPE = 'https://www.googleapis.com/auth/drive.appdata openid email'
@@ -85,16 +85,16 @@ async function findFileId(): Promise<string | null> {
   return data.files[0]?.id ?? null
 }
 
-export async function download(): Promise<SavedResult[] | null> {
+export async function download(): Promise<SyncData | null> {
   const id = await findFileId()
   if (!id) return null
   const res = await api(`/drive/v3/files/${id}?alt=media`)
-  const data = (await res.json()) as { saved?: SavedResult[] }
-  return Array.isArray(data.saved) ? data.saved : []
+  const data = (await res.json()) as Partial<SyncData>
+  return { saved: Array.isArray(data.saved) ? data.saved : [], deleted: Array.isArray(data.deleted) ? data.deleted : [] }
 }
 
-export async function upload(saved: SavedResult[]) {
-  const body = JSON.stringify({ version: 1, saved })
+export async function upload({ saved, deleted }: SyncData) {
+  const body = JSON.stringify({ version: 1, saved, deleted })
   const id = await findFileId()
   if (id) {
     await api(`/upload/drive/v3/files/${id}?uploadType=media`, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body })
@@ -110,9 +110,19 @@ export async function upload(saved: SavedResult[]) {
   })
 }
 
-// 合併：雲端和這台裝置的紀錄都保留，同一筆以 id 判斷
-export function merge(a: SavedResult[], b: SavedResult[]): SavedResult[] {
+// 合併雲端和這台裝置：任一邊刪掉過的拿掉，其餘都保留（同一筆以 id 判斷），最多 20 筆
+export function merge(a: SyncData, b: SyncData): SyncData {
+  const deleted = new Set([...a.deleted, ...b.deleted])
   const map = new Map<string, SavedResult>()
-  for (const x of [...a, ...b]) map.set(x.id, x)
-  return [...map.values()].sort((x, y) => y.savedAt.localeCompare(x.savedAt)).slice(0, 20)
+  for (const x of [...a.saved, ...b.saved]) if (!deleted.has(x.id)) map.set(x.id, x)
+  const saved = [...map.values()].sort((x, y) => y.savedAt.localeCompare(x.savedAt)).slice(0, 20)
+  return { saved, deleted: [...deleted] }
+}
+
+// 下載雲端的資料、和這台裝置的合併，再寫回兩邊
+export async function syncSaved() {
+  const cloud = (await download()) ?? { saved: [], deleted: [] }
+  const merged = merge(useStore.getState(), cloud)
+  useStore.getState().replaceSaved(merged)
+  await upload(merged)
 }

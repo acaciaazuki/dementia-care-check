@@ -10,11 +10,17 @@ export interface SavedResult {
   answers: Answers
 }
 
+// 要和雲端硬碟同步的資料
+export interface SyncData {
+  saved: SavedResult[]
+  // 刪掉過的紀錄編號：同步時用來分辨「這筆刪掉了」和「對方還沒拿到」
+  deleted: string[]
+}
+
 export type TextSize = 'large' | 'xlarge'
 
-interface State {
+interface State extends SyncData {
   answers: Answers
-  saved: SavedResult[]
   textSize: TextSize
   googleEmail: string | null
   lastSync: string | null
@@ -25,7 +31,7 @@ interface State {
   setTextSize: (s: TextSize) => void
   setGoogle: (email: string | null) => void
   setLastSync: (t: string | null) => void
-  replaceSaved: (list: SavedResult[]) => void
+  replaceSaved: (data: SyncData) => void
   clearAll: () => void
 }
 
@@ -36,6 +42,7 @@ export const useStore = create<State>()(
     (setState, getState) => ({
       answers: {},
       saved: [],
+      deleted: [],
       textSize: 'large',
       googleEmail: null,
       lastSync: null,
@@ -50,17 +57,18 @@ export const useStore = create<State>()(
         }
         setState((s) => ({ saved: [item, ...s.saved].slice(0, 20) }))
       },
-      removeSaved: (id) => setState((s) => ({ saved: s.saved.filter((x) => x.id !== id) })),
+      removeSaved: (id) => setState((s) => ({ saved: s.saved.filter((x) => x.id !== id), deleted: [...s.deleted, id] })),
       setTextSize: (textSize) => setState({ textSize }),
       setGoogle: (googleEmail) => setState({ googleEmail }),
       setLastSync: (lastSync) => setState({ lastSync }),
-      replaceSaved: (saved) => setState({ saved }),
+      replaceSaved: ({ saved, deleted }) => setState({ saved, deleted }),
+      // deleted 不清：只有編號，清掉的話，還沒同步就登出時，刪掉的紀錄會從雲端回來
       clearAll: () => setState({ answers: {}, saved: [], googleEmail: null, lastSync: null }),
     }),
     {
       name: STORE_KEY,
       storage: createJSONStorage(() => appStorage),
-      partialize: (s) => ({ answers: s.answers, saved: s.saved, textSize: s.textSize, googleEmail: s.googleEmail, lastSync: s.lastSync }),
+      partialize: (s) => ({ answers: s.answers, saved: s.saved, deleted: s.deleted, textSize: s.textSize, googleEmail: s.googleEmail, lastSync: s.lastSync }),
     },
   ),
 )
